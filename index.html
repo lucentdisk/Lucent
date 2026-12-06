@@ -3,119 +3,366 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0E14">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
-<link rel="icon" type="image/png" sizes="1024x1024" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <title>Lucent (루센트) — 디스크 용량 분석 · 영상 줄이기</title>
-<meta name="description" content="드라이브 어디에 뭐가 큰지 한눈에 보고, 영상·사진 용량을 화질 그대로 줄이는 Windows 프로그램. 설치 없이 바로 실행, 무료.">
+<meta name="description" content="드라이브 어디에 뭐가 큰지 지도로 보여 주고, 영상·사진 용량을 화질 그대로 줄이는 Windows 프로그램. 설치 없이 바로 실행, 무료.">
 <meta property="og:title" content="Lucent (루센트) — 디스크 용량 분석 · 영상 줄이기">
-<meta property="og:description" content="드라이브 어디에 뭐가 큰지 한눈에. 영상·사진 용량을 화질 그대로 줄이기. 설치 없이 실행, 무료.">
+<meta property="og:description" content="드라이브 어디에 뭐가 큰지 지도로. 영상·사진 용량을 화질 그대로 줄이기. 설치 없이 실행, 무료.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
   :root{
-    --bg:#0F1420; --panel:#171E2C; --panel2:#1E2739;
-    --text:#E8EDF6; --muted:#93A0B8; --line:#2A3549;
-    --accent:#4C8DFF; --accent2:#7FB2FF; --safe:#5FCB9A; --warn:#F0B866;
+    --bg:#0B0E14;
+    --s1:#121722;
+    --s2:#182030;
+    --line:#232D40;
+    --line-soft:#1B2331;
+    --text:#E8EDF6;
+    --muted:#94A2B8;
+    --dim:#74829A;
+    --blue:#4C8DDB;
+    --blue-lt:#7FB2FF;
+    --amber:#E8A33D;
+    --gold:#F4C46A;
+    --mint:#4EBF8E;
+    --max:1120px;
+    --pad:24px;
+    --sans:"IBM Plex Sans KR",Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   }
-  *{box-sizing:border-box}
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
   body{
-    margin:0; background:var(--bg); color:var(--text);
-    font-family:"IBM Plex Sans KR","Pretendard",-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;
-    line-height:1.65; -webkit-font-smoothing:antialiased;
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:var(--sans);font-size:16px;line-height:1.72;letter-spacing:-.01em;
+    word-break:keep-all;overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   }
-  .wrap{max-width:940px; margin:0 auto; padding:0 22px}
-  a{color:var(--accent2)}
+  html[lang="ja"] body{
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",var(--sans);
+    word-break:normal;line-break:strict;letter-spacing:0;
+  }
+  html[lang="en"] body{letter-spacing:0}
+  img{display:block;max-width:100%;height:auto}
+  a{color:var(--blue-lt);text-decoration-thickness:1px;text-underline-offset:3px}
+  a:hover{color:#A9CBFF}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--blue);color:#08101C;padding:10px 16px;z-index:100}
+  .skip:focus{left:12px;top:12px;border-radius:6px}
+  :focus-visible{outline:2px solid var(--blue-lt);outline-offset:2px;border-radius:3px}
+
+  /* buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:#2F6FC4;color:#fff;border:1px solid transparent;border-radius:8px;
+    padding:14px 22px;font-family:inherit;font-size:15px;font-weight:600;letter-spacing:-.01em;
+    text-decoration:none;cursor:pointer;transition:background .18s ease,transform .18s ease;
+  }
+  .btn:hover{background:#2A63B0;color:#fff}
+  .btn:active{transform:translateY(1px)}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{background:var(--s2);border-color:#33415A;color:var(--text)}
+  .btn-sm{padding:9px 15px;font-size:14px;border-radius:7px}
+  .btn .ver{font-family:var(--mono);font-size:12.5px;font-weight:500;color:rgba(255,255,255,.82)}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:60;background:rgba(11,14,20,.88);backdrop-filter:blur(14px) saturate(130%);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;gap:18px;height:64px}
+  .brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:600;font-size:17px;letter-spacing:-.01em;margin-right:auto}
+  .brand:hover{color:var(--text)}
+  .brand svg{width:27px;height:27px;flex:0 0 27px}
+  .nav-links{display:flex;align-items:center;gap:2px}
+  .nav-links a:not(.btn){color:var(--muted);text-decoration:none;font-size:14.5px;padding:8px 12px;border-radius:6px;transition:color .15s,background .15s}
+  .nav-links a:not(.btn):hover{color:var(--text);background:var(--s2)}
+  .nav-links .btn{margin-left:10px}
+  .nav-toggle{
+    display:none;align-items:center;justify-content:center;width:44px;height:44px;
+    background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--text);cursor:pointer;
+  }
+  .nav-toggle svg{width:20px;height:20px}
+  .lang{display:inline-flex;align-items:center;gap:1px;padding:2px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.02)}
+  .lang button{
+    appearance:none;background:none;border:0;border-radius:5px;padding:4px 7px;
+    font-family:var(--mono);font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0;
+    color:var(--dim);cursor:pointer;transition:color .15s,background .15s;
+  }
+  .lang button:hover{color:var(--text);background:rgba(255,255,255,.05)}
+  .lang button[aria-pressed="true"]{background:var(--s2);color:var(--text)}
+  .lang button:focus-visible{outline:2px solid var(--blue-lt);outline-offset:1px}
+  .lang-mobile{display:none}
+  .nav-links .lang{margin:0 2px 0 8px}
 
   /* hero */
-  header{padding:72px 0 56px; text-align:center}
-  .logo{
-    display:inline-flex; align-items:center; gap:12px; margin-bottom:26px;
-    font-size:15px; letter-spacing:.14em; color:var(--muted); text-transform:uppercase;
+  .hero{padding:clamp(44px,6.5vw,80px) 0 0}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(30px,4.5vw,60px);align-items:center}
+  .hero h1{
+    margin:0;font-size:clamp(2rem,4.3vw,3.3rem);line-height:1.22;font-weight:700;
+    letter-spacing:-.04em;text-wrap:balance;
   }
-  .logo svg{width:34px;height:34px}
-  h1{
-    font-size:clamp(30px,5.4vw,50px); line-height:1.22; margin:0 0 18px;
-    letter-spacing:-.02em; font-weight:700;
+  .hero .sub{margin:22px 0 0;max-width:33em;font-size:clamp(15.5px,1.5vw,17px);line-height:1.78;color:var(--muted)}
+  .hero .sub b{color:var(--text);font-weight:600}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .hero-meta{margin:18px 0 0;font-size:13px;color:var(--dim);line-height:1.6}
+  .hero-meta .mono{color:var(--muted)}
+  .frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--s1);box-shadow:0 28px 70px rgba(0,0,0,.55)}
+  .frame-bar{display:flex;justify-content:space-between;gap:12px;padding:9px 13px;border-bottom:1px solid var(--line);background:var(--s1);font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:0}
+  .frame img{background:var(--s2)}
+
+  /* capacity band */
+  .cap{margin-top:clamp(40px,6vw,64px);background:var(--s1);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0 20px}
+  .cap-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;margin-bottom:12px;font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:0}
+  .cap-bar{display:flex;gap:2px;height:54px;padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0D121B}
+  .seg{
+    flex:0 0 0;flex-grow:var(--w,10);min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:0 11px;border:0;font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:-.01em;
+    color:#0A1018;cursor:pointer;overflow:hidden;white-space:nowrap;text-align:left;transition:filter .18s ease;
   }
-  h1 em{font-style:normal; color:var(--accent2)}
-  .sub{font-size:clamp(15px,2.2vw,19px); color:var(--muted); margin:0 auto 34px; max-width:620px}
-  .cta{
-    display:inline-block; background:var(--accent); color:#fff; text-decoration:none;
-    padding:16px 40px; border-radius:12px; font-weight:700; font-size:17px;
-    transition:transform .15s, background .15s;
+  .seg .val{font-family:var(--mono);font-weight:500;font-size:11.5px;opacity:.78;letter-spacing:0}
+  .seg:hover{filter:brightness(1.09)}
+  .seg:active{filter:brightness(.96)}
+  .seg:focus-visible{outline:2px solid #FFF;outline-offset:-3px}
+  .seg-users{background:#4C8DDB}
+  .seg-programs{background:#E8A33D}
+  .seg-windows{background:#4EBF8E;padding:0}
+  .seg-rest{background:#3A4A63;color:#D6DFEE}
+  .seg-rest .val{opacity:.7}
+  .seg-free{
+    background:repeating-linear-gradient(135deg,#1B2434 0 7px,#131A26 7px 14px);
+    color:var(--muted);box-shadow:inset 1px 0 0 var(--line);
   }
-  .cta:hover{background:#3D7BEB; transform:translateY(-1px)}
-  .meta{margin-top:16px; font-size:13px; color:var(--muted)}
-  .meta b{color:var(--text); font-weight:600}
+  .seg-free .val{opacity:.85}
+  .cap-read{margin:12px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted);min-height:1.6em}
+  .cap-read b{color:var(--text);font-weight:600}
+  .cap-read .mono{color:var(--text)}
+  .cap-hint{margin:4px 0 0;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:0}
 
   /* sections */
-  section{padding:56px 0; border-top:1px solid var(--line)}
-  h2{font-size:clamp(21px,3.2vw,29px); margin:0 0 8px; letter-spacing:-.01em}
-  .lead{color:var(--muted); margin:0 0 34px; font-size:15px}
+  .sec{padding:clamp(60px,7.5vw,92px) 0}
+  .sec + .sec{border-top:1px solid var(--line-soft)}
+  .sec-head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(14px,3vw,48px);align-items:end;margin-bottom:clamp(30px,3.6vw,46px)}
+  .sec-head h2{margin:0;font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.34;font-weight:600;letter-spacing:-.035em;text-wrap:balance}
+  .sec-head .lead{margin:0;max-width:36em;font-size:15px;line-height:1.72;color:var(--muted)}
+  .sec-head.stack{grid-template-columns:minmax(0,1fr);align-items:start;gap:12px}
+  .sec-head.stack .lead{max-width:40em}
 
-  .grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-  .card{
-    background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px 20px;
+  /* screens */
+  .screens-grid{display:grid;grid-template-columns:248px minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+  .tabs{display:flex;flex-direction:column;border-left:1px solid var(--line)}
+  .tab{
+    appearance:none;background:none;border:0;border-left:2px solid transparent;margin-left:-1px;
+    padding:12px 14px;font-family:inherit;font-size:15px;font-weight:500;letter-spacing:-.01em;
+    color:var(--muted);text-align:left;cursor:pointer;transition:color .15s,background .15s;
   }
-  .card h3{margin:0 0 8px; font-size:16px; font-weight:700}
-  .card p{margin:0; font-size:14px; color:var(--muted); line-height:1.6}
-  .card .ico{font-size:20px; margin-bottom:10px; display:block}
+  .tab:hover{color:var(--text);background:rgba(255,255,255,.03)}
+  .tab[aria-selected="true"]{color:var(--text);font-weight:600;border-left-color:var(--blue);background:linear-gradient(90deg,rgba(76,141,219,.12),rgba(76,141,219,0) 90%)}
+  .panel-fig{margin:0}
+  .panel-fig .frame img{aspect-ratio:2000/1087;object-fit:contain;object-position:top center;width:100%;height:auto}
+  .shot-meta{display:flex;flex-wrap:wrap;gap:6px 8px;list-style:none;margin:0;padding:0 0 14px}
+  .panel-cap{margin:16px 0 0}
+  .panel-cap h3{margin:0 0 6px;font-size:16px;font-weight:600;letter-spacing:-.02em}
+  .panel-cap p{margin:0;font-size:14.5px;line-height:1.7;color:var(--muted);max-width:60ch}
+  .shot-facts{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:14px 0 0;padding:0;font-family:var(--mono);font-size:11px;letter-spacing:0}
+  .shot-facts li{border:1px solid var(--line);background:var(--s1);border-radius:4px;padding:4px 8px;color:var(--muted)}
 
-  /* compare */
-  table{width:100%; border-collapse:collapse; font-size:14.5px; margin-top:8px}
-  th,td{padding:13px 12px; text-align:left; border-bottom:1px solid var(--line)}
-  th{font-size:13px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.06em}
-  td:first-child{font-weight:600}
-  .yes{color:var(--safe); font-weight:700}
-  .no{color:var(--muted)}
-  .pro{color:var(--accent2); font-weight:700}
+  /* flow / features */
+  .flow-row{display:grid;grid-template-columns:206px minmax(0,1fr);gap:clamp(16px,3.5vw,52px);padding:clamp(26px,3.4vw,38px) 0;border-top:1px solid var(--line)}
+  .flow-row:last-child{padding-bottom:0}
+  .stage{font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:0}
+  .stage strong{display:block;margin-top:8px;font-family:var(--sans);font-size:17.5px;font-weight:600;letter-spacing:-.025em;color:var(--text)}
+  .stage p{margin:8px 0 0;font-size:13.5px;line-height:1.65;color:var(--dim)}
+  .items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(20px,3vw,44px)}
+  .items.single{grid-template-columns:minmax(0,1fr)}
+  .feat h3{display:flex;align-items:center;gap:10px;margin:0 0 7px;font-size:15.5px;font-weight:600;letter-spacing:-.02em}
+  .feat svg{width:22px;height:22px;flex:0 0 22px;color:var(--blue);stroke-linecap:round;stroke-linejoin:round}
+  .feat p{margin:0;font-size:14.5px;line-height:1.68;color:var(--muted)}
+  .feat p b{color:var(--text);font-weight:600}
+  .feat .more{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:500;text-decoration:none;border-bottom:1px solid rgba(127,178,255,.4);padding-bottom:1px}
+  .feat-wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 44px;align-items:start}
 
-  /* steps */
-  ol.steps{counter-reset:s; list-style:none; padding:0; margin:0}
-  ol.steps li{
-    counter-increment:s; position:relative; padding:0 0 22px 52px; font-size:15px;
-  }
-  ol.steps li::before{
-    content:counter(s); position:absolute; left:0; top:-2px;
-    width:32px;height:32px; border-radius:50%; background:var(--panel2);
-    border:1px solid var(--line); color:var(--accent2);
-    display:flex; align-items:center; justify-content:center;
-    font-size:14px; font-weight:700;
-  }
-  ol.steps li b{display:block; margin-bottom:2px}
-  ol.steps li span{color:var(--muted); font-size:14px}
+  /* optimize */
+  .opt{background:var(--s1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .opt-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,5vw,64px);align-items:start}
+  .opt h2{margin:0;font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.34;font-weight:600;letter-spacing:-.035em;text-wrap:balance}
+  .opt .lead{margin:16px 0 0;font-size:15px;line-height:1.75;color:var(--muted)}
+  .opt .lead b{color:var(--text);font-weight:600}
+  .chain{margin:20px 0 0;padding:0;list-style:none;font-size:14px;line-height:1.7;color:var(--muted)}
+  .chain li{position:relative;padding-left:18px}
+  .chain li::before{content:"";position:absolute;left:2px;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--mint)}
+  .save{border:1px solid var(--line);border-radius:10px;background:#0E131C;padding:20px 22px}
+  .save-top{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:0;margin-bottom:18px}
+  .save-row{display:grid;grid-template-columns:74px minmax(0,1fr) auto;grid-template-areas:"lab track amt";gap:12px;align-items:center;margin-bottom:12px}
+  .save-row:last-of-type{margin-bottom:0}
+  .save-lab{grid-area:lab;font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:0}
+  .track{grid-area:track;height:12px;border-radius:3px;background:#161E2C;overflow:hidden}
+  .fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#3C78C2,#4C8DDB)}
+  .fill-amber{background:linear-gradient(90deg,#C4832A,#E8A33D)}
+  .save-amt{grid-area:amt;font-family:var(--mono);font-size:12.5px;color:var(--text);letter-spacing:0}
+  .save-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:0}
+  .save-foot b{color:var(--mint);font-weight:500}
+  .specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,4.5vw,54px);border-top:1px solid var(--line)}
+  .spec{padding:22px 22px 0 0}
+  .spec + .spec{border-left:1px solid var(--line);padding-left:22px}
+  .spec .k{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:0}
+  .spec h3{margin:8px 0 6px;font-size:15.5px;font-weight:600;letter-spacing:-.02em}
+  .spec p{margin:0;font-size:13.5px;line-height:1.65;color:var(--muted)}
 
-  /* screenshots */
-  .shot{
-    display:block; width:100%; height:auto; border-radius:14px; border:1px solid var(--line);
-    background:var(--panel); margin:0 0 14px;
-  }
-  .shot-hero{margin:0 auto 0; box-shadow:0 24px 60px rgba(0,0,0,.45)}
-  .shots{display:grid; gap:18px}
-  .shots figure{margin:0}
-  .shots figcaption{
-    margin-top:9px; font-size:13.5px; color:var(--muted); line-height:1.55;
-  }
-  .shots figcaption b{color:var(--text); font-weight:600}
-  @media(min-width:780px){ .shots{grid-template-columns:1fr 1fr} }
+  /* pricing */
+  .table-wrap{overflow-x:auto;border-top:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{padding:14px 14px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top}
+  th:first-child,td:first-child{padding-left:0}
+  thead th{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--dim);letter-spacing:0;padding-top:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  thead th:first-child{width:52%}
+  thead th:nth-child(2),thead th:nth-child(3){width:24%}
+  thead th .tag{display:inline-block;margin-left:7px;padding:1px 6px;border:1px solid rgba(232,163,61,.45);border-radius:3px;color:var(--amber);font-family:var(--sans);font-size:10.5px;letter-spacing:-.01em;vertical-align:1px}
+  tbody td:first-child{font-weight:500;color:var(--text)}
+  .yes{color:var(--mint)}
+  .no{color:var(--dim)}
+  .pro{color:var(--gold)}
+  .note{margin:24px 0 0;padding:16px 20px;border:1px solid var(--line);border-left:2px solid var(--amber);border-radius:0 8px 8px 0;background:var(--s1);font-size:14px;line-height:1.75;color:var(--muted)}
+  .note b{color:var(--text);font-weight:600}
+
+  /* download */
+  .dl-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(30px,5vw,64px);align-items:start}
+  .steps{list-style:none;counter-reset:s;margin:0;padding:0}
+  .steps li{counter-increment:s;position:relative;padding:0 0 26px 42px}
+  .steps li:last-child{padding-bottom:0}
+  .steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:3px;font-family:var(--mono);font-size:11.5px;color:var(--blue)}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:7px;top:26px;bottom:4px;width:1px;background:var(--line)}
+  .steps b{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px}
+  .steps span{display:block;font-size:14px;line-height:1.7;color:var(--muted)}
+  .spec-card{border:1px solid var(--line);border-radius:10px;background:var(--s1);padding:20px 22px}
+  .spec-card h3{margin:0 0 12px;font-size:14px;font-weight:600;color:var(--muted)}
+  .spec-line{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+  .spec-line:last-of-type{border-bottom:0}
+  .spec-line dt{font-size:13.5px;color:var(--dim)}
+  .spec-line dd{margin:0;font-family:var(--mono);font-size:12.5px;color:var(--text);text-align:right;letter-spacing:0}
+  .spec-card .btn{width:100%;margin-top:16px}
+  .spec-card .tiny{margin:10px 0 0;font-family:var(--mono);font-size:11px;color:var(--dim);text-align:center;letter-spacing:0}
+  .ffmpeg{margin:26px 0 0;font-size:13.5px;line-height:1.7;color:var(--dim);max-width:62ch}
+  .ffmpeg code{font-family:var(--mono);font-size:12.5px;color:var(--muted);background:var(--s2);padding:1px 5px;border-radius:3px}
 
   /* faq */
-  details{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:10px}
-  details summary{cursor:pointer; font-weight:600; font-size:15px; list-style:none}
-  details summary::-webkit-details-marker{display:none}
-  details summary::before{content:"＋ "; color:var(--accent2)}
-  details[open] summary::before{content:"－ "}
-  details p{margin:12px 0 0; color:var(--muted); font-size:14px}
-
-  .note{
-    background:var(--panel2); border-left:3px solid var(--warn);
-    border-radius:8px; padding:14px 18px; font-size:14px; color:var(--muted); margin-top:22px;
+  .faq{max-width:820px}
+  .faq details{border-top:1px solid var(--line);padding:0}
+  .faq details:last-of-type{border-bottom:1px solid var(--line)}
+  .faq summary{
+    display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer;
+    list-style:none;padding:18px 0;font-size:15.5px;font-weight:600;letter-spacing:-.02em;
   }
-  .note b{color:var(--text)}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{
+    content:"";flex:0 0 auto;width:9px;height:9px;margin-right:3px;
+    border-right:1.5px solid var(--dim);border-bottom:1.5px solid var(--dim);
+    transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s ease;
+  }
+  .faq details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px);border-color:var(--blue-lt)}
+  .faq summary:hover{color:var(--blue-lt)}
+  .faq details p{margin:0;padding:0 0 20px;font-size:14.5px;line-height:1.78;color:var(--muted);max-width:68ch}
+  .faq details p b{color:var(--text);font-weight:600}
 
-  footer{padding:44px 0 60px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); text-align:center}
-  footer a{color:var(--muted); text-decoration:none; border-bottom:1px solid var(--line)}
-  footer a:hover{color:var(--text)}
+  /* footer */
+  .foot{border-top:1px solid var(--line);padding:38px 0 56px;font-size:13px;color:var(--dim)}
+  .foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:28px;flex-wrap:wrap}
+  .foot-brand{display:flex;align-items:center;gap:11px;color:var(--text);font-size:16px;font-weight:600}
+  .foot-brand svg{width:26px;height:26px}
+  .foot-brand .ver{font-family:var(--mono);font-size:11.5px;font-weight:400;color:var(--dim);padding:2px 6px;border:1px solid var(--line);border-radius:4px}
+  .foot-info{margin:10px 0 0;font-size:13px;color:var(--dim);line-height:1.7}
+  .foot-info a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  .foot-info a:hover{color:var(--text)}
+  .foot-links{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13.5px}
+  .foot-links a{color:var(--muted);text-decoration:none}
+  .foot-links a:hover{color:var(--text)}
+  .foot-legal{margin:26px 0 0;padding-top:18px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--dim);line-height:1.7}
+
+  /* motion */
+  @keyframes capscan{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .cap-bar{animation:capscan 1.05s cubic-bezier(.22,.68,.2,1) both}
+  .hero-copy > *{animation:rise .6s cubic-bezier(.22,.68,.2,1) both}
+  .hero-copy > *:nth-child(2){animation-delay:.06s}
+  .hero-copy > *:nth-child(3){animation-delay:.12s}
+  .hero-copy > *:nth-child(4){animation-delay:.18s}
+  .panel-fig .frame{transition:opacity .22s ease}
+  .panel-fig.is-swapping .frame{opacity:.25}
+
+  /* responsive */
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:34px}
+    .screens-grid{grid-template-columns:1fr}
+    .tabs{flex-direction:row;overflow-x:auto;border-left:0;border-bottom:1px solid var(--line);scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{border-left:0;border-bottom:2px solid transparent;margin:0 4px -1px 0;padding:10px 12px;white-space:nowrap;border-radius:6px 6px 0 0}
+    .tab[aria-selected="true"]{border-bottom-color:var(--blue);background:none}
+    .flow-row{grid-template-columns:1fr;gap:18px}
+    .stage{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+    .stage strong{margin-top:0}
+    .stage p{margin:0}
+    .opt-grid{grid-template-columns:1fr;gap:28px}
+    .specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .spec{ padding:20px 20px 0 0}
+    .spec:nth-child(odd){border-left:0;padding-left:0}
+    .spec:nth-child(n+3){border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
+    .dl-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:820px){
+    .nav-inner{gap:10px}
+    .nav-toggle{display:inline-flex}
+    .lang-mobile{display:inline-flex;margin-left:auto}
+    .nav-links .lang{display:none}
+    .nav-links{display:none}
+    .nav-links[data-open="true"]{
+      display:flex;flex-direction:column;align-items:stretch;gap:2px;
+      position:absolute;top:64px;left:0;right:0;background:#101724;
+      border-bottom:1px solid #2B3A52;
+      padding:8px 16px 20px;
+      box-shadow:0 24px 50px rgba(0,0,0,.55);
+    }
+    body.nav-open{overflow:hidden}
+    body.nav-open::before{content:"";position:fixed;inset:64px 0 0 0;background:rgba(4,7,12,.74);z-index:55}
+    .nav-links a:not(.btn){padding:12px 10px;font-size:15px}
+    .nav-links .btn{margin:8px 0 0}
+  }
+  @media (max-width:560px){
+    .lang button{padding:4px 5px;font-size:10.5px}
+    .seg{white-space:normal;line-height:1.12;padding:0 6px}
+    .seg .lab{display:block;overflow-wrap:break-word}
+  }
+  @media (max-width:760px){
+    .sec-head{grid-template-columns:1fr;align-items:start;gap:12px}
+    .items{grid-template-columns:1fr}
+    .feat-wide{grid-template-columns:1fr}
+    .seg .lab{font-size:11px}
+    .seg .val{display:none}
+    .seg{padding:0 8px}
+  }
+  @media (max-width:560px){
+    :root{--pad:18px}
+    .cap-bar{height:46px}
+    .seg{padding:0 7px}
+    .seg .lab{font-size:10.5px;letter-spacing:-.02em}
+    .hero-actions .btn{flex:1 1 100%}
+    .specs{grid-template-columns:1fr}
+    .spec,.spec + .spec{border-left:0;padding-left:0}
+    .spec:nth-child(n+2){border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+    .spec:nth-child(3){margin-top:18px}
+    .save-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lab amt" "track track";row-gap:8px}
+    table{font-size:13.5px}
+    thead th,td{padding:11px 6px}
+    thead th:first-child{width:50%}
+    thead th:nth-child(2),thead th:nth-child(3){width:25%}
+    thead th .tag{margin-left:2px;padding:0 4px;font-size:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  }
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PXV9SY8CW5"></script>
@@ -127,185 +374,1029 @@
 </script>
 </head>
 <body>
+<a class="skip" href="#main" data-i18n="skip">본문으로 바로 가기</a>
 
-<header class="wrap">
-  <div class="logo">
-    <svg viewBox="0 0 108 108" aria-hidden="true">
-      <rect width="108" height="108" rx="24" fill="#15181D"/>
-      <rect x="32" y="24" width="15" height="60" rx="7.5" fill="#4C8DDB"/>
-      <rect x="32" y="69" width="46" height="15" rx="7.5" fill="#E8A33D"/>
-      <path d="M74 26 L76.6 33.4 L84 36 L76.6 38.6 L74 46 L71.4 38.6 L64 36 L71.4 33.4 Z" fill="#F4C46A"/>
-    </svg>
-    LUCENT
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Lucent 홈" data-i18n-aria-label="brand.home">
+      <svg viewBox="0 0 108 108" aria-hidden="true">
+        <rect width="108" height="108" rx="24" fill="#15181D"/>
+        <rect x="32" y="24" width="15" height="60" rx="7.5" fill="#4C8DDB"/>
+        <rect x="32" y="69" width="46" height="15" rx="7.5" fill="#E8A33D"/>
+        <path d="M74 26 L76.6 33.4 L84 36 L76.6 38.6 L74 46 L71.4 38.6 L64 36 L71.4 33.4 Z" fill="#F4C46A"/>
+      </svg>
+      Lucent
+    </a>
+    <div class="lang lang-mobile" role="group" aria-label="언어" data-i18n-aria-label="lang.group">
+      <button type="button" data-lang-btn="ko" aria-pressed="true" lang="ko">KO</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false" lang="en">EN</button>
+      <button type="button" data-lang-btn="ja" aria-pressed="false" lang="ja">JA</button>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="메뉴 열기" data-i18n-aria-label="nav.open">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav-links" id="navLinks" aria-label="주요 섹션" data-i18n-aria-label="nav.sections">
+      <a href="#screens" data-i18n="nav.screens">화면</a>
+      <a href="#features" data-i18n="nav.features">기능</a>
+      <a href="#optimize" data-i18n="nav.optimize">영상 줄이기</a>
+      <a href="#pricing" data-i18n="nav.pricing">무료·Pro</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <div class="lang" role="group" aria-label="언어" data-i18n-aria-label="lang.group">
+        <button type="button" data-lang-btn="ko" aria-pressed="true" lang="ko">KO</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false" lang="en">EN</button>
+        <button type="button" data-lang-btn="ja" aria-pressed="false" lang="ja">JA</button>
+      </div>
+      <a class="btn btn-sm" href="https://github.com/lucentdisk/Lucent/releases/latest" data-i18n="nav.download">내려받기</a>
+    </nav>
   </div>
-  <h1>드라이브가 왜 꽉 찼는지,<br><em>한눈에</em> 보여 줍니다</h1>
-  <p class="sub">
-    어디에 뭐가 큰지 지도로 보여 주고, 지워도 되는 것과 지우면 안 되는 것을 갈라 줍니다.
-    영상·사진은 <b>화질 그대로 용량만</b> 줄입니다.
-  </p>
-  <a class="cta" href="#download">무료로 내려받기</a>
-  <p class="meta">Windows 10 / 11 · 설치 없음 · <b>무료</b></p>
-  <img class="shot shot-hero" src="hero.jpg" alt="Lucent 용량 지도 화면 — 드라이브를 폴더 크기대로 나눠 보여 주는 지도와 정리 추천 카드" width="2000" height="1087" loading="eager">
 </header>
 
-<section class="wrap">
-  <h2>화면으로 먼저 보기</h2>
-  <p class="lead">설치 없이 실행하면 바로 이 화면이 나옵니다. 실제 프로그램 화면 그대로입니다.</p>
-  <div class="shots">
-    <figure>
-      <img class="shot" src="bigfiles.jpg" alt="큰 파일 찾기 화면 — 드라이브에서 가장 큰 파일을 크기순으로 보여 주는 목록" width="2000" height="1043" loading="lazy">
-      <figcaption><b>큰 파일 찾기</b> — 어디에 뭐가 큰지 크기순으로. 영상·프로젝트 파일을 한 번에 골라냅니다.</figcaption>
-    </figure>
-    <figure>
-      <img class="shot" src="kinds.jpg" alt="종류별 화면 — 영상, 사진, 문서 같은 종류별로 용량을 나눠 보여 주는 화면" width="2000" height="1052" loading="lazy">
-      <figcaption><b>종류별로 보기</b> — 영상이 얼마, 사진이 얼마인지 갈래별로. 어디부터 손댈지 바로 정해집니다.</figcaption>
-    </figure>
-    <figure>
-      <img class="shot" src="clean.jpg" alt="정리 추천 화면 — 지워도 되는 것과 지우면 안 되는 것을 갈라 주는 목록" width="2000" height="1015" loading="lazy">
-      <figcaption><b>정리 추천</b> — 지워도 되는 것과 지우면 안 되는 것을 갈라 줍니다. 개발 폴더·캐시는 안전 표시.</figcaption>
-    </figure>
-    <figure>
-      <img class="shot" src="optimize.jpg" alt="영상 줄이기 화면 — 화질을 지키면서 용량을 줄이는 예상 결과를 보여 주는 목록" width="2000" height="1010" loading="lazy">
-      <figcaption><b>영상·사진 줄이기</b> — 파일마다 얼마나 줄어드는지 미리 보여 줍니다. 원본은 그대로 두고 새 파일로 만듭니다.</figcaption>
-    </figure>
+<main id="main">
+  <span id="top"></span>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 data-i18n="hero.title">드라이브가 왜 꽉 찼는지, <br>지도로 보여 줍니다</h1>
+        <p class="sub" data-i18n="hero.sub">어디에 뭐가 큰지 지도로 보여 주고, 지워도 되는 것과 지우면 안 되는 것을 갈라 줍니다. 영상과 사진은 <b>화질 그대로 용량만</b> 줄입니다.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://github.com/lucentdisk/Lucent/releases/latest"><span data-i18n="cta.download">무료 내려받기</span> <span class="ver">v4.9.27</span></a>
+          <a class="btn btn-ghost" href="#screens" data-i18n="hero.tour">화면 둘러보기</a>
+        </div>
+        <p class="hero-meta" data-i18n="hero.meta">Windows 10 · 11 (64비트), 설치 없음, <span class="mono">약 56MB</span></p>
+      </div>
+      <div>
+        <figure class="frame" style="margin:0">
+          <div class="frame-bar">
+            <span data-i18n="hero.framebar1">용량 지도 · C:\</span>
+            <span data-i18n="hero.framebar2">스캔 100%</span>
+          </div>
+          <img src="hero.jpg" alt="Lucent 용량 지도 화면. 상단에 갈래별 용량 막대, 아래에 드라이브를 폴더 크기대로 나눈 지도가 펼쳐져 있다." data-i18n-alt="hero.imgalt" width="2000" height="1087" fetchpriority="high">
+        </figure>
+      </div>
+    </div>
+
+    <div class="cap" id="capacity">
+      <div class="wrap">
+        <div class="cap-top">
+          <span data-i18n="cap.top1">C:\ 1.66 TB 사용 중 · 여유 211 GB</span>
+          <span data-i18n="cap.top2">파일 1,003,558개 · 화면 예시</span>
+        </div>
+        <div class="cap-bar" role="group" aria-label="드라이브 용량 구성 막대" data-i18n-aria-label="cap.bar">
+          <button type="button" class="seg seg-users" style="--w:36.6" data-name="Users" data-size="681 GB" data-note="가장 큰 폴더는 낙원 600 GB" data-note-key="cap.note.users" aria-label="Users 681 GB">
+            <span class="lab">Users</span><span class="val">681 GB</span>
+          </button>
+          <button type="button" class="seg seg-programs" style="--w:34.7" data-name="Program Files" data-size="646 GB" data-note="가장 큰 폴더는 HotPlay 202 GB" data-note-key="cap.note.programs" aria-label="Program Files 646 GB">
+            <span class="lab">Program Files</span><span class="val">646 GB</span>
+          </button>
+          <button type="button" class="seg seg-windows" style="--w:2.2" data-name="Windows" data-size="41.1 GB" data-note="업데이트 캐시와 시스템 파일이 대부분입니다" data-note-key="cap.note.windows" aria-label="Windows 41.1 GB">
+            <span class="lab"></span><span class="val"></span>
+          </button>
+          <button type="button" class="seg seg-rest" style="--w:15.7" data-name="나머지" data-name-key="cap.rest" data-size="292 GB" data-note="NXON 50 GB, ProgramData 25.3 GB 등" data-note-key="cap.note.rest" aria-label="나머지 292 GB" data-i18n-aria-label="cap.aria.rest">
+            <span class="lab" data-i18n="cap.rest">나머지</span><span class="val">292 GB</span>
+          </button>
+          <button type="button" class="seg seg-free" style="--w:11.3" data-name="여유 공간" data-name-key="cap.free" data-size="211 GB" data-note="정리 추천에서 바로 지울 수 있는 캐시 10.3 GB 포함" data-note-key="cap.note.free" aria-label="여유 공간 211 GB" data-i18n-aria-label="cap.aria.free">
+            <span class="lab" data-i18n="cap.freelab">여유</span><span class="val">211 GB</span>
+          </button>
+        </div>
+        <p class="cap-read" id="capRead" aria-live="polite"><b>전체</b> · <span class="mono">1.66 TB</span> 사용 중 · 남은 공간 <span class="mono">211 GB</span></p>
+        <p class="cap-hint" data-i18n="cap.hint">막대에 마우스를 올리거나 탭하면 갈래별 크기를 보여 줍니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="screens">
+    <div class="wrap">
+      <div class="sec-head stack">
+        <h2 data-i18n="screens.title">프로그램 화면 다섯 개</h2>
+        <p class="lead" data-i18n="screens.lead">설치 없이 실행하면 바로 나오는 화면입니다. 왼쪽에서 화면을 골라 크게 볼 수 있습니다.</p>
+      </div>
+
+      <div class="screens-grid">
+        <div class="tabs" role="tablist" aria-label="프로그램 화면" data-i18n-aria-label="screens.tablist">
+          <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" tabindex="0" data-i18n="tab.map">용량 지도</button>
+          <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" data-i18n="tab.large">큰 파일</button>
+          <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" data-i18n="tab.type">종류별</button>
+          <button class="tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" data-i18n="tab.clean">정리 추천</button>
+          <button class="tab" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1" data-i18n="tab.shrink">영상·사진 줄이기</button>
+        </div>
+
+        <div>
+          <figure class="panel-fig" id="panel-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+            <div class="frame">
+              <div class="frame-bar"><span data-i18n="hero.framebar1">용량 지도 · C:\</span><span>1.66 TB</span></div>
+              <img src="hero.jpg" alt="용량 지도 화면. 드라이브를 폴더 크기대로 나눈 지도와 정리 추천 카드가 보인다." data-i18n-alt="p1.imgalt" width="2000" height="1087" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="panel-cap">
+              <h3 data-i18n="p1.h3">드라이브를 폴더 크기대로 나눠 보여 줍니다</h3>
+              <p data-i18n="p1.p">큰 칸이 큰 폴더입니다. 어디를 열어야 할지 찾을 필요 없이, 눈에 들어오는 칸부터 누르면 됩니다. 위쪽 막대는 Users·Program Files·여유 공간처럼 갈래별로 얼마나 쓰는지 보여 줍니다.</p>
+              <ul class="shot-facts">
+                <li data-i18n="p1.f1">여유 211 GB</li><li data-i18n="p1.f2">파일 1,003,558개</li><li data-i18n="p1.f3">스캔 100%</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <figure class="panel-fig" id="panel-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden>
+            <div class="frame">
+              <div class="frame-bar"><span data-i18n="p2.bar1">큰 파일 · 크기순</span><span data-i18n="p2.bar2">정렬 · 검색</span></div>
+              <img src="bigfiles.jpg" alt="큰 파일 찾기 화면. 드라이브에서 가장 큰 파일을 크기순으로 보여 주는 목록." data-i18n-alt="p2.imgalt" width="2000" height="1043" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="panel-cap">
+              <h3 data-i18n="p2.h3">가장 큰 파일부터 크기순으로</h3>
+              <p data-i18n="p2.p">영상과 프로젝트 파일처럼 용량을 많이 차지하는 것들이 위로 올라옵니다. 경로와 수정한 날짜를 함께 보여 주고, 검색으로 원하는 파일만 좁힐 수 있습니다.</p>
+              <ul class="shot-facts">
+                <li data-i18n="p2.f1">크기순 정렬</li><li data-i18n="p2.f2">이름 · 날짜 정렬</li><li data-i18n="p2.f3">경로에서 바로 열기</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <figure class="panel-fig" id="panel-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0" hidden>
+            <div class="frame">
+              <div class="frame-bar"><span data-i18n="p3.bar1">종류별 · 갈래별 합계</span><span>C:\</span></div>
+              <img src="kinds.jpg" alt="종류별 화면. 영상, 사진, 문서 같은 종류별로 용량을 나눠 보여 주는 화면." data-i18n-alt="p3.imgalt" width="2000" height="1052" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="panel-cap">
+              <h3 data-i18n="p3.h3">영상이 얼마, 사진이 얼마인지</h3>
+              <p data-i18n="p3.p">종류별로 용량을 나눠 보여 줍니다. 영상이 대부분이면 영상부터, 사진이 많으면 사진부터 손대면 됩니다. 어디서부터 시작할지 고민할 필요가 없습니다.</p>
+              <ul class="shot-facts">
+                <li data-i18n="p3.f1">종류별 합계</li><li data-i18n="p3.f2">가장 큰 갈래부터</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <figure class="panel-fig" id="panel-4" role="tabpanel" aria-labelledby="tab-4" tabindex="0" hidden>
+            <div class="frame">
+              <div class="frame-bar"><span data-i18n="p4.bar1">정리 추천 · 안전 등급</span><span data-i18n="p4.bar2">휴지통으로 이동</span></div>
+              <img src="clean.jpg" alt="정리 추천 화면. 지워도 되는 것과 지우면 안 되는 것을 안전 등급으로 갈라 주는 목록." data-i18n-alt="p4.imgalt" width="2000" height="1015" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="panel-cap">
+              <h3 data-i18n="p4.h3">지워도 되는 것과 지우면 안 되는 것</h3>
+              <p data-i18n="p4.p">임시 파일과 캐시처럼 지워도 되는 것, 건드리면 안 되는 것을 안전 등급으로 나눠 보여 줍니다. 개발 폴더와 캐시는 안전 표시가 붙고, 지운 파일은 휴지통으로 갑니다.</p>
+              <ul class="shot-facts">
+                <li data-i18n="p4.f1">안전 등급 표시</li><li data-i18n="p4.f2">휴지통으로 이동</li><li data-i18n="p4.f3">개발 폴더 보호</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <figure class="panel-fig" id="panel-5" role="tabpanel" aria-labelledby="tab-5" tabindex="0" hidden>
+            <div class="frame">
+              <div class="frame-bar"><span data-i18n="p5.bar1">영상 · 사진 줄이기</span><span data-i18n="p5.bar2">1단계 · 화질 유지</span></div>
+              <img src="optimize.jpg" alt="영상 줄이기 화면. 파일마다 줄어드는 예상 용량과 화질 점수를 보여 주는 목록과 미리보기." data-i18n-alt="p5.imgalt" width="2000" height="1010" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="panel-cap">
+              <h3 data-i18n="p5.h3">1단계만으로도 최대 95~99%, 평균 74%까지 줄어듭니다</h3>
+              <p data-i18n="p5.p">눈으로 차이를 느끼기 어려운 1단계(화질 유지) 기준으로 H.264 영상은 43~60%, ProRes 등 고화질 원본은 94~99%까지 줄어듭니다. 463개(189 GB) 기준 약 140 GB 확보가 예상되며, 원본은 그대로 두고 새 파일을 만듭니다.</p>
+              <ul class="shot-facts">
+                <li data-i18n="p5.f1">189 GB 중 약 140 GB 확보 (74% ↓)</li><li data-i18n="p5.f2">ProRes 94~99% ↓</li><li data-i18n="p5.f3">H.264 43~60% ↓</li>
+              </ul>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="feat.title">용량이 부족할 때 손이 가는 순서</h2>
+        <p class="lead" data-i18n="feat.lead">진단하고, 지우고, 줄입니다. 단계마다 필요한 화면만 있어서 처음 켜도 무엇을 눌러야 할지 헷갈리지 않습니다.</p>
+      </div>
+
+      <div class="flow">
+        <div class="flow-row">
+          <div class="stage">
+            <span>01</span>
+            <strong data-i18n="feat.s1">진단</strong>
+            <p data-i18n="feat.s1p">어디가 큰지 먼저 봅니다.</p>
+          </div>
+          <div class="items">
+            <article class="feat">
+              <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3.5" width="9.5" height="17" rx="1.4"/><rect x="14.5" y="3.5" width="6.5" height="7.5" rx="1.4"/><rect x="14.5" y="13" width="6.5" height="7.5" rx="1.4"/></svg>
+                <span data-i18n="feat.f1h">용량 지도</span>
+              </h3>
+              <p data-i18n="feat.f1p">드라이브 전체를 네모 칸으로 보여 줍니다. 큰 칸이 큰 폴더입니다. 어디를 열어야 할지 바로 보입니다.</p>
+            </article>
+            <article class="feat">
+              <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 6.5h9M3.5 12h6.5M3.5 17.5h11"/><path d="M16.5 8v9M16.5 17l2.5-2.5M16.5 17L14 14.5"/></svg>
+                <span data-i18n="feat.f2h">큰 파일 · 종류별</span>
+              </h3>
+              <p data-i18n="feat.f2p">용량 큰 파일부터, 또는 영상·사진·문서처럼 종류별로 모아 봅니다. 정렬과 검색이 됩니다.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="flow-row">
+          <div class="stage">
+            <span>02</span>
+            <strong data-i18n="feat.s2">정리</strong>
+            <p data-i18n="feat.s2p">지워도 되는 것만 골라 비웁니다.</p>
+          </div>
+          <div class="items">
+            <article class="feat">
+              <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3.2l7 2.6v5.6c0 4-2.9 7.2-7 8.4-4.1-1.2-7-4.4-7-8.4V5.8l7-2.6Z"/><path d="M8.8 11.8l2.2 2.2 4.2-4.4"/></svg>
+                <span data-i18n="feat.f3h">정리 추천</span>
+              </h3>
+              <p data-i18n="feat.f3p">임시 파일·캐시처럼 지워도 되는 것과, 건드리면 안 되는 것을 <b>안전 등급</b>으로 나눠 보여 줍니다.</p>
+            </article>
+            <article class="feat">
+              <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="3.5" width="12" height="12" rx="1.6"/><rect x="8.5" y="8.5" width="12" height="12" rx="1.6"/></svg>
+                <span data-i18n="feat.f4h">중복 파일</span>
+              </h3>
+              <p data-i18n="feat.f4p">이름만 같은 게 아니라 <b>내용까지 비교</b>합니다. 묶음마다 하나는 남기도록 막아 둡니다.</p>
+            </article>
+            <article class="feat">
+              <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+                <span data-i18n="feat.f5h">오래 안 쓴 것</span>
+              </h3>
+              <p data-i18n="feat.f5p">1년 넘게 안 건드린 큰 파일을 모읍니다. 지우기 전에 무엇인지 먼저 보여 줍니다.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="flow-row">
+          <div class="stage">
+            <span>03</span>
+            <strong data-i18n="feat.s3">줄이기</strong>
+            <p data-i18n="feat.s3p">지우기 아까운 영상과 사진은 용량만 줄입니다.</p>
+          </div>
+          <div class="items single">
+            <article class="feat feat-wide">
+              <div>
+                <h3>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.8"/><path d="M7.5 5v14M16.5 5v14M3 9.5h4.5M3 14.5h4.5M16.5 9.5H21M16.5 14.5H21"/></svg>
+                  <span data-i18n="tab.shrink">영상 · 사진 줄이기</span>
+                </h3>
+                <p data-i18n="feat.f6p">원본은 두고 <b>새 파일</b>을 만듭니다. 줄인 뒤 길이·크기·소리·자막이 맞는지 확인하고, 10% 넘게 줄었을 때만 원본을 휴지통으로 보냅니다.</p>
+                <a class="more" href="#optimize" data-i18n="feat.more">영상 줄이기가 화질을 확인하는 방법</a>
+              </div>
+              <div>
+                <p data-i18n="feat.f6p2">화질 유지, 2등급, 3등급, 직접 설정 중에서 고를 수 있습니다. 시험 삼아 몇 개만 돌려 보고 마음에 들면 폴더째로 돌리면 됩니다.</p>
+                <p style="margin-top:10px" data-i18n="feat.f6p3">폴더를 통째로 고르면 미리보기·렌더 파일까지 들어가므로, 작업 중인 프로젝트는 목록에서 빼 둡니다.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec opt" id="optimize">
+    <div class="wrap">
+      <div class="opt-grid">
+        <div>
+          <h2 data-i18n="opt.h2">화질은 유지하고, 용량은 최대 99%까지 줄입니다</h2>
+          <p class="lead" data-i18n="opt.lead">1단계(화질 유지)만으로 이미 압축된 H.264 영상은 <b>43~60%</b>, ProRes 등 고용량 원본은 <b>94~99%</b>까지 줄어듭니다. 줄이기 전에 예상 절약량을, 줄인 뒤에는 화질 점수를 <b>숫자로</b> 보여 줍니다.</p>
+          <ul class="chain">
+            <li data-i18n="opt.c1">4K ProRes 7.63 GB → 약 366 MB (<b>95% ↓</b>) · FHD ProRes 3.77 GB → 약 66.5 MB (<b>98% ↓</b>)</li>
+            <li data-i18n="opt.c2">H.264 1.04 GB → 약 457 MB (<b>57% ↓</b>) · 줄인 뒤 길이·크기·소리·자막 자동 검증</li>
+            <li data-i18n="opt.c3">원본은 그대로 두고 새 파일로 만들며, 10% 넘게 줄었을 때만 원본을 휴지통으로 보냅니다.</li>
+          </ul>
+        </div>
+
+        <div class="save" role="img" aria-label="프로젝트 소스 463개 189기가바이트를 1단계 화질 유지로 줄이면 약 140기가바이트(74%) 확보, 약 49기가바이트만 남음" data-i18n-aria-label="opt.savearia">
+          <div class="save-top"><span data-i18n="opt.savetop1">영상 463개 실측 · 1단계(화질 유지)</span><span data-i18n="opt.savetop2">약 74% 절감</span></div>
+          <div class="save-row">
+            <span class="save-lab" data-i18n="opt.before">줄이기 전</span>
+            <span class="track"><span class="fill" style="width:100%;display:block"></span></span>
+            <span class="save-amt">189 GB</span>
+          </div>
+          <div class="save-row">
+            <span class="save-lab" data-i18n="opt.after">줄인 뒤</span>
+            <span class="track"><span class="fill fill-amber" style="width:26%;display:block"></span></span>
+            <span class="save-amt" data-i18n="opt.afteramt">약 49 GB</span>
+          </div>
+          <div class="save-foot">
+            <span data-i18n="opt.foot1"><b>약 140 GB 확보 예상</b> · 전체의 74% ↓</span>
+            <span data-i18n="opt.foot2">ProRes 최대 99% ↓ · H.264 43~60% ↓</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="specs">
+        <div class="spec">
+          <div class="k" data-i18n="sp1.k">화질 검증</div>
+          <h3>VMAF · SSIM</h3>
+          <p data-i18n="sp1.p">원본과 결과를 점수로 비교합니다. 눈으로만 판단하지 않아도 됩니다.</p>
+        </div>
+        <div class="spec">
+          <div class="k" data-i18n="sp2.k">코덱</div>
+          <h3>AV1 (SVT-AV1)</h3>
+          <p data-i18n="sp2.p">AV1을 먼저 씁니다. 같은 화질에서 가장 작은 파일이 나옵니다.</p>
+        </div>
+        <div class="spec">
+          <div class="k" data-i18n="sp3.k">가속</div>
+          <h3>NVIDIA · AMD · Intel</h3>
+          <p data-i18n="sp3.p">그래픽카드를 알아서 씁니다. 없으면 CPU로 돌립니다.</p>
+        </div>
+        <div class="spec">
+          <div class="k" data-i18n="sp4.k">프로젝트 보호</div>
+          <h3 data-i18n="sp4.h">작업 폴더는 제외</h3>
+          <p data-i18n="sp4.p">프리미어·애프터이펙트·다빈치·블렌더·언리얼·유니티가 쓰는 폴더는 목록에서 뺍니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="pr.title">무료판과 Pro 판</h2>
+        <p class="lead" data-i18n="pr.lead">무료판만으로도 디스크 정리는 충분히 됩니다. Pro 판은 아직 준비 중입니다.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col" data-i18n="pr.th.f">기능</th><th scope="col" data-i18n="pr.th.free">무료</th><th scope="col"><span data-i18n="pr.th.pro">Pro</span> <span class="tag" data-i18n="pr.tag">준비 중</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-i18n="pr.r1">용량 지도 · 큰 파일 · 검색 · 종류별</td><td class="yes" data-i18n="pr.unlimited">무제한</td><td class="yes" data-i18n="pr.unlimited">무제한</td></tr>
+            <tr><td data-i18n="pr.r2">정리 추천 · 중복 · 오래 안 쓴 것</td><td class="yes" data-i18n="pr.unlimited">무제한</td><td class="yes" data-i18n="pr.unlimited">무제한</td></tr>
+            <tr><td data-i18n="pr.r3">영상·사진 줄이기</td><td data-i18n="pr.r3.free">한 번에 5개</td><td class="pro" data-i18n="pr.r3.pro">폴더 일괄</td></tr>
+            <tr><td data-i18n="pr.r4">예약 자동 줄이기</td><td class="no">—</td><td class="pro" data-i18n="pr.included">제공</td></tr>
+            <tr><td data-i18n="pr.r5">투명 압축 (NTFS)</td><td class="no">—</td><td class="pro" data-i18n="pr.included">제공</td></tr>
+            <tr><td data-i18n="pr.r6">드라이브 이사</td><td class="no">—</td><td class="pro" data-i18n="pr.included">제공</td></tr>
+            <tr><td data-i18n="pr.r7">프로젝트 · 게임 탭</td><td class="no">—</td><td class="pro" data-i18n="pr.included">제공</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="note" data-i18n="pr.note">
+        <b>Pro 판은 아직 준비 중입니다.</b> 무료판에서도 투명 압축·드라이브 이사·프로젝트·게임 탭은 <b>열어서 둘러볼 수 있습니다.</b> 실행 버튼만 Pro 판에서 동작해요.<br>
+        영상·사진 줄이기는 5개씩 나눠 하시면 무료로 얼마든지 쓸 수 있습니다.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec" id="download">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="dl.h2">내려받기</h2>
+        <p class="lead" data-i18n="dl.lead">압축을 풀고 Lucent.exe를 더블클릭하면 끝입니다. 설치하지 않습니다.</p>
+      </div>
+
+      <div class="dl-grid">
+        <div>
+          <ol class="steps">
+            <li>
+              <b data-i18n="dl.s1b">zip 파일을 받아 압축을 풉니다</b>
+              <span data-i18n="dl.s1s">폴더째로 아무 데나 두면 됩니다. USB에 넣어도 됩니다.</span>
+            </li>
+            <li>
+              <b data-i18n="dl.s2b">Lucent.exe를 더블클릭</b>
+              <span data-i18n="dl.s2s">"Windows의 PC 보호" 창이 뜨면 [추가 정보]를 누르고 [실행]을 고르세요. 서명하지 않은 프로그램이라 나오는 안내입니다.</span>
+            </li>
+            <li>
+              <b data-i18n="dl.s3b">드라이브를 고르고 [스캔]</b>
+              <span data-i18n="dl.s3s">드라이브 전체를 정확히 보려면 [관리자 권한으로 다시 실행]을 누르세요.</span>
+            </li>
+          </ol>
+
+          <p class="ffmpeg" data-i18n="dl.ffmpeg">
+            <b style="color:var(--muted);font-weight:600">ffmpeg 안내</b> — 영상 줄이기는 같은 폴더의 <code>ffmpeg.exe</code>를 씁니다. zip에 들어 있으니 따로 받지 않으셔도 됩니다. 라이선스는 LGPL v3이며 자세한 내용은 <code>THIRD-PARTY-NOTICES.txt</code>에 있습니다.
+          </p>
+        </div>
+
+        <aside class="spec-card">
+          <h3 data-i18n="dl.req">실행 환경</h3>
+          <dl style="margin:0">
+            <div class="spec-line"><dt data-i18n="dl.r.os">운영체제</dt><dd data-i18n="dl.r.osv">Windows 10 / 11 64비트</dd></div>
+            <div class="spec-line"><dt data-i18n="dl.r.size">크기</dt><dd data-i18n="dl.r.sizev">약 56MB</dd></div>
+            <div class="spec-line"><dt data-i18n="dl.r.runtime">필요 런타임</dt><dd>.NET Framework 4.8</dd></div>
+            <div class="spec-line"><dt data-i18n="dl.r.install">설치</dt><dd data-i18n="dl.r.installv">없음 (압축 해제 실행)</dd></div>
+            <div class="spec-line"><dt data-i18n="dl.r.price">가격</dt><dd data-i18n="dl.r.pricev">무료</dd></div>
+          </dl>
+          <a class="btn" href="https://github.com/lucentdisk/Lucent/releases/latest"><span data-i18n="cta.download">무료 내려받기</span> <span class="ver">v4.9.27</span></a>
+          <p class="tiny" data-i18n="dl.tiny">zip 파일로 내려받습니다 · 설치 없음</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-head stack">
+        <h2 data-i18n="faq.h2">자주 묻는 것</h2>
+        <p class="lead" data-i18n="faq.lead">내려받기 전에 가장 많이 물어보시는 다섯 가지입니다.</p>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary data-i18n="faq.q1">정말 무료인가요?</summary>
+          <p data-i18n="faq.a1">네. 무료판은 계정도, 광고도, 사용 기간 제한도 없습니다. 영상·사진 줄이기만 한 번에 5개까지입니다.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q2">파일을 잘못 지우면 어쩌죠?</summary>
+          <p data-i18n="faq.a2">지운 파일은 <b>휴지통</b>으로 갑니다. 프로그램 안의 [정리 되돌리기]로 되살릴 수도 있습니다. 중요한 폴더는 [보관 폴더]로 지정하면 어떤 정리에서도 빠집니다.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q3">영상 줄이면 화질이 나빠지나요?</summary>
+          <p data-i18n="faq.a3">단계를 고를 수 있습니다. [화질 유지]는 눈에 띄는 차이가 거의 없고, [최대 절약]은 용량을 가장 많이 줄입니다. 줄인 뒤 VMAF 점수로 원본과 비교해 보여 주니 직접 판단하실 수 있습니다.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q4">윈도우가 바이러스라고 하는데요?</summary>
+          <p data-i18n="faq.a4">서명하지 않은 프로그램이라 나오는 경고입니다. [추가 정보]를 누르고 [실행]을 고르면 됩니다. 그래도 불안하시면 VirusTotal에서 검사해 보세요.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q5">맥이나 리눅스에서도 되나요?</summary>
+          <p data-i18n="faq.a5">지금은 윈도우만 됩니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand">
+          <svg viewBox="0 0 108 108" aria-hidden="true">
+            <rect width="108" height="108" rx="24" fill="#15181D"/>
+            <rect x="32" y="24" width="15" height="60" rx="7.5" fill="#4C8DDB"/>
+            <rect x="32" y="69" width="46" height="15" rx="7.5" fill="#E8A33D"/>
+            <path d="M74 26 L76.6 33.4 L84 36 L76.6 38.6 L74 46 L71.4 38.6 L64 36 L71.4 33.4 Z" fill="#F4C46A"/>
+          </svg>
+          Lucent
+        </div>
+        <p class="foot-info" data-i18n="foot.info">Windows용 디스크 용량 분석 · 영상 압축<br><span class="mono">Lucent 4.9.27</span> · 문의 <a href="mailto:lucentdisk@gmail.com">lucentdisk@gmail.com</a></p>
+      </div>
+      <nav class="foot-links" aria-label="문서" data-i18n-aria-label="foot.docs">
+        <a href="약관.txt" data-i18n="foot.terms">사용 약관</a>
+        <a href="THIRD-PARTY-NOTICES.txt" data-i18n="foot.notices">제3자 고지</a>
+        <a href="mailto:lucentdisk@gmail.com" data-i18n="foot.contact">문의하기</a>
+      </nav>
+    </div>
+    <p class="foot-legal" data-i18n="foot.legal">이 프로그램은 FFmpeg(LGPL v3)와 IBM Plex Sans KR 폰트(OFL 1.1)를 포함합니다.</p>
   </div>
-</section>
-
-<section class="wrap">
-  <h2>이런 걸 해 줍니다</h2>
-  <p class="lead">용량이 부족할 때 실제로 손이 가는 순서대로 만들었습니다.</p>
-  <div class="grid">
-    <div class="card">
-      <span class="ico">🗺️</span>
-      <h3>용량 지도</h3>
-      <p>드라이브 전체를 네모 칸으로 보여 줍니다. 큰 칸이 큰 폴더예요. 어디를 열어야 할지 바로 보입니다.</p>
-    </div>
-    <div class="card">
-      <span class="ico">🔍</span>
-      <h3>큰 파일 · 종류별</h3>
-      <p>용량 큰 파일부터, 또는 영상·사진·문서처럼 종류별로 모아 봅니다. 정렬과 검색이 됩니다.</p>
-    </div>
-    <div class="card">
-      <span class="ico">🧹</span>
-      <h3>정리 추천</h3>
-      <p>임시 파일·캐시처럼 지워도 되는 것과, 건드리면 안 되는 것을 <b>안전 등급</b>으로 나눠 보여 줍니다.</p>
-    </div>
-    <div class="card">
-      <span class="ico">👯</span>
-      <h3>중복 파일</h3>
-      <p>이름만 같은 게 아니라 <b>내용까지 비교</b>합니다. 묶음마다 하나는 남기도록 막아 둡니다.</p>
-    </div>
-    <div class="card">
-      <span class="ico">🕰️</span>
-      <h3>오래 안 쓴 것</h3>
-      <p>1년 넘게 안 건드린 큰 파일을 모읍니다. 지우기 전에 무엇인지 먼저 보여 줍니다.</p>
-    </div>
-    <div class="card">
-      <span class="ico">🎬</span>
-      <h3>영상 · 사진 줄이기</h3>
-      <p>원본은 두고 <b>새 파일</b>을 만듭니다. 줄인 뒤 길이·크기·소리·자막이 맞는지 확인하고, 10% 넘게 줄었을 때만 원본을 휴지통으로 보냅니다.</p>
-    </div>
-  </div>
-</section>
-
-<section class="wrap">
-  <h2>영상 줄이기가 다른 점</h2>
-  <p class="lead">그냥 압축하면 화질이 깨집니다. Lucent는 줄이기 전에 화질을 재 봅니다.</p>
-  <div class="grid">
-    <div class="card">
-      <h3>화질을 숫자로 확인</h3>
-      <p>VMAF·SSIM으로 원본과 결과를 비교해 점수로 보여 줍니다. 눈으로만 판단하지 않아도 됩니다.</p>
-    </div>
-    <div class="card">
-      <h3>그래픽카드가 있으면 빠르게</h3>
-      <p>엔비디아·AMD·인텔 그래픽카드를 알아서 씁니다. 없으면 CPU로 돌립니다.</p>
-    </div>
-    <div class="card">
-      <h3>가장 작게 만들기</h3>
-      <p>AV1(SVT-AV1)을 먼저 씁니다. 같은 화질에서 가장 작은 파일이 나옵니다.</p>
-    </div>
-    <div class="card">
-      <h3>프로젝트를 안 깨뜨림</h3>
-      <p>프리미어·애프터이펙트·다빈치·블렌더·언리얼·유니티가 쓰는 폴더는 목록에서 뺍니다.</p>
-    </div>
-  </div>
-</section>
-
-<section class="wrap">
-  <h2>무료판과 Pro 판</h2>
-  <p class="lead">무료판만으로도 디스크 정리는 충분히 됩니다.</p>
-  <table>
-    <thead>
-      <tr><th>기능</th><th>무료</th><th>Pro</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>용량 지도 · 큰 파일 · 검색 · 종류별</td><td class="yes">무제한</td><td class="yes">무제한</td></tr>
-      <tr><td>정리 추천 · 중복 · 오래 안 쓴 것</td><td class="yes">무제한</td><td class="yes">무제한</td></tr>
-      <tr><td>영상·사진 줄이기</td><td>한 번에 5개</td><td class="pro">폴더 일괄</td></tr>
-      <tr><td>예약 자동 줄이기</td><td class="no">—</td><td class="pro">제공</td></tr>
-      <tr><td>투명 압축 (NTFS)</td><td class="no">—</td><td class="pro">제공</td></tr>
-      <tr><td>드라이브 이사</td><td class="no">—</td><td class="pro">제공</td></tr>
-      <tr><td>프로젝트 · 게임 탭</td><td class="no">—</td><td class="pro">제공</td></tr>
-    </tbody>
-  </table>
-  <p class="note">
-    <b>Pro 판은 아직 준비 중입니다.</b> 무료판에서도 투명 압축·드라이브 이사·프로젝트·게임 탭은 <b>열어서 둘러볼 수 있습니다.</b> 실행 버튼만 Pro 판에서 동작해요.<br>
-    영상·사진 줄이기는 5개씩 나눠 하시면 무료로 얼마든지 쓸 수 있습니다.
-  </p>
-</section>
-
-<section class="wrap" id="download">
-  <h2>내려받기</h2>
-  <p class="lead">압축을 풀고 Lucent.exe를 더블클릭하면 끝입니다. 설치하지 않습니다.</p>
-  <ol class="steps">
-    <li><b>zip 파일을 받아 압축을 풉니다</b><span>폴더째로 아무 데나 두면 됩니다. USB에 넣어도 돼요.</span></li>
-    <li><b>Lucent.exe를 더블클릭</b><span>"Windows의 PC 보호" 창이 뜨면 [추가 정보] → [실행]을 누르세요. 서명하지 않은 프로그램이라 나오는 안내입니다.</span></li>
-    <li><b>드라이브를 고르고 [스캔]</b><span>드라이브 전체를 정확히 보려면 [관리자 권한으로 다시 실행]을 누르세요.</span></li>
-  </ol>
-  <p style="margin-top:28px">
-    <a class="cta" href="https://github.com/lucentdisk/Lucent/releases/latest">내려받기 (zip)</a>
-  </p>
-  <p class="meta">Windows 10 / 11 (64비트) · 약 56MB · .NET Framework 4.8 (윈도우 기본 포함)</p>
-
-  <div class="note">
-    <b>ffmpeg 안내</b> — 영상 줄이기는 같은 폴더의 <code>ffmpeg.exe</code>를 씁니다.
-    zip에 들어 있으니 따로 받지 않으셔도 됩니다. 라이선스는 LGPL v3이며 자세한 내용은 <code>THIRD-PARTY-NOTICES.txt</code>에 있습니다.
-  </div>
-</section>
-
-<section class="wrap">
-  <h2>자주 묻는 것</h2>
-  <details>
-    <summary>정말 무료인가요?</summary>
-    <p>네. 무료판은 계정도, 광고도, 사용 기간 제한도 없습니다. 영상·사진 줄이기만 한 번에 5개까지입니다.</p>
-  </details>
-  <details>
-    <summary>파일을 잘못 지우면 어쩌죠?</summary>
-    <p>지운 파일은 <b>휴지통</b>으로 갑니다. 프로그램 안의 [정리 되돌리기]로 되살릴 수도 있습니다. 중요한 폴더는 [보관 폴더]로 지정하면 어떤 정리에서도 빠집니다.</p>
-  </details>
-  <details>
-    <summary>영상 줄이면 화질이 나빠지나요?</summary>
-    <p>단계를 고를 수 있습니다. [화질 유지]는 눈에 띄는 차이가 거의 없고, [최대 절약]은 용량을 가장 많이 줄입니다. 줄인 뒤 VMAF 점수로 원본과 비교해 보여 주니 직접 판단하실 수 있습니다.</p>
-  </details>
-  <details>
-    <summary>윈도우가 바이러스라고 하는데요?</summary>
-    <p>서명하지 않은 프로그램이라 나오는 경고입니다. [추가 정보] → [실행]을 누르면 됩니다. 그래도 불안하시면 VirusTotal에서 검사해 보세요.</p>
-  </details>
-  <details>
-    <summary>맥이나 리눅스에서도 되나요?</summary>
-    <p>지금은 윈도우만 됩니다.</p>
-  </details>
-</section>
-
-<footer class="wrap">
-  <p>
-    Lucent 4.9.27 · 만든 사람 (이름/연락처를 적어 주세요)<br>
-    <a href="약관.txt">사용 약관</a> · <a href="THIRD-PARTY-NOTICES.txt">제3자 고지</a> · <a href="mailto:lucentdisk@gmail.com">문의</a>
-  </p>
-  <p style="margin-top:14px; font-size:12px">
-    이 프로그램은 FFmpeg(LGPL v3)와 IBM Plex Sans KR 폰트(OFL 1.1)를 포함합니다.
-  </p>
 </footer>
 
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- language ---------- */
+  var I18N = {
+    en: {
+      "skip": "Skip to content",
+      "brand.home": "Lucent home",
+      "lang.group": "Language",
+      "nav.open": "Open menu",
+      "nav.close": "Close menu",
+      "nav.sections": "Main sections",
+      "nav.screens": "Screens",
+      "nav.features": "Features",
+      "nav.optimize": "Shrink video",
+      "nav.pricing": "Free vs Pro",
+      "nav.faq": "FAQ",
+      "nav.download": "Download",
+      "hero.title": "See exactly what's filling your drive —<br>as a map",
+      "hero.sub": "Lucent maps where the big files are, then separates what's safe to delete from what isn't. Videos and photos get <b>smaller without losing any quality</b>.",
+      "cta.download": "Download free",
+      "hero.tour": "See the screens",
+      "hero.meta": "Windows 10 · 11 (64-bit), no install, <span class=\"mono\">about 56 MB</span>",
+      "hero.framebar1": "Space map · C:\\",
+      "hero.framebar2": "Scan 100%",
+      "hero.imgalt": "The Lucent space map: a capacity bar by category on top, and the drive laid out as boxes sized by folder.",
+      "cap.top1": "C:\\ 1.66 TB used · 211 GB free",
+      "cap.top2": "1,003,558 files · sample screen",
+      "cap.bar": "Drive space breakdown",
+      "cap.rest": "Other",
+      "cap.free": "Free space",
+      "cap.freelab": "Free",
+      "cap.aria.rest": "Other 292 GB",
+      "cap.aria.free": "Free space 211 GB",
+      "cap.note.users": "Largest folder: 낙원 600 GB",
+      "cap.note.programs": "Largest folder: HotPlay 202 GB",
+      "cap.note.windows": "Mostly update cache and system files",
+      "cap.note.rest": "NXON 50 GB, ProgramData 25.3 GB and more",
+      "cap.note.free": "Includes 10.3 GB of cache you can clear straight from Cleanup suggestions",
+      "cap.read": "<b>Total</b> · <span class=\"mono\">1.66 TB</span> used · <span class=\"mono\">211 GB</span> free",
+      "cap.hint": "Hover or tap the bar to see how much each part takes.",
+      "screens.title": "Five screens of the app",
+      "screens.lead": "These appear as soon as you run it — no install. Pick a screen on the left to see it larger.",
+      "screens.tablist": "App screens",
+      "tab.map": "Space map",
+      "tab.large": "Large files",
+      "tab.type": "By type",
+      "tab.clean": "Cleanup",
+      "tab.shrink": "Shrink video & photos",
+      "p1.imgalt": "Space map screen: the drive divided into boxes by folder size, with a cleanup card.",
+      "p1.h3": "Your drive, divided up by folder size",
+      "p1.p": "A bigger box is a bigger folder. There's nothing to look up — just click the box that catches your eye. The bar above shows how much each part takes: Users, Program Files, free space and so on.",
+      "p1.f1": "211 GB free",
+      "p1.f2": "1,003,558 files",
+      "p1.f3": "Scan 100%",
+      "p2.bar1": "Large files · by size",
+      "p2.bar2": "Sort · Search",
+      "p2.imgalt": "Large files screen: the biggest files on the drive, listed from largest down.",
+      "p2.h3": "Biggest files first",
+      "p2.p": "The things that eat your space — videos, project files — come to the top. You see the path and the date modified, and can narrow the list by searching.",
+      "p2.f1": "Sort by size",
+      "p2.f2": "Sort by name or date",
+      "p2.f3": "Open straight from the path",
+      "p3.bar1": "By type · totals",
+      "p3.imgalt": "By type screen: disk usage split into videos, photos, documents and other kinds.",
+      "p3.h3": "How much is video, how much is photos",
+      "p3.p": "Space is broken down by file type. If video dominates, start there; if photos do, start with photos. You don't have to work out where to begin.",
+      "p3.f1": "Totals by type",
+      "p3.f2": "Biggest category first",
+      "p4.bar1": "Cleanup · safety rating",
+      "p4.bar2": "Moves to Recycle Bin",
+      "p4.imgalt": "Cleanup suggestions screen: a list that sorts what you can delete from what you shouldn't, by safety rating.",
+      "p4.h3": "Safe to delete, or not",
+      "p4.p": "Temp files and caches you can clear are separated from things you shouldn't touch, marked by safety rating. Dev folders and caches are flagged safe, and anything deleted goes to the Recycle Bin.",
+      "p4.f1": "Safety rating shown",
+      "p4.f2": "Moves to Recycle Bin",
+      "p4.f3": "Dev folders protected",
+      "p5.bar1": "Shrink video · photos",
+      "p5.bar2": "Level 1 · keep quality",
+      "p5.imgalt": "Video shrinking screen: a list showing the expected saving and quality score for each file, with a preview.",
+      "p5.h3": "Level 1 alone cuts up to 95–99%, 74% on average",
+      "p5.p": "At level 1 (keep quality), where you'd struggle to see a difference, H.264 video drops 43–60% and high-bitrate masters such as ProRes drop 94–99%. Across 463 files (189 GB) that's about 140 GB recovered — and the original stays untouched while a new file is written.",
+      "p5.f1": "About 140 GB back from 189 GB (74% ↓)",
+      "p5.f2": "ProRes 94–99% ↓",
+      "p5.f3": "H.264 43–60% ↓",
+      "feat.title": "What you reach for when space runs out",
+      "feat.lead": "Diagnose, delete, shrink. Each step shows only the screen it needs, so even on first launch you know what to click.",
+      "feat.s1": "Diagnose",
+      "feat.s1p": "First, see what's big.",
+      "feat.f1h": "Space map",
+      "feat.f1p": "Your whole drive as boxes. A big box is a big folder, so you can see at once where to open.",
+      "feat.f2h": "Large files · by type",
+      "feat.f2p": "Look at the biggest files first, or gather them by type — video, photos, documents. Sortable and searchable.",
+      "feat.s2": "Clean up",
+      "feat.s2p": "Clear out only what's safe to delete.",
+      "feat.f3h": "Cleanup suggestions",
+      "feat.f3p": "Temp files and caches you can delete are sorted from things you shouldn't touch, with a <b>safety rating</b>.",
+      "feat.f4h": "Duplicate files",
+      "feat.f4p": "Compares <b>the contents</b>, not just the names, and always keeps one file from each set.",
+      "feat.f5h": "Long unused",
+      "feat.f5p": "Collects large files untouched for over a year, and shows you what each one is before you delete it.",
+      "feat.s3": "Shrink",
+      "feat.s3p": "For videos and photos you'd rather not delete, only the size comes down.",
+      "feat.f6p": "Your originals stay put; a <b>new file</b> is written. Afterwards it checks that length, dimensions, audio and subtitles match, and only sends the original to the Recycle Bin if it shrank by more than 10%.",
+      "feat.more": "How shrinking checks the quality",
+      "feat.f6p2": "Choose keep quality, level 2, level 3, or your own settings. Try a handful first; if you like the result, run the whole folder.",
+      "feat.f6p3": "Picking a whole folder also catches preview and render files, so leave projects you're working on out of the list.",
+      "opt.h2": "Keep the quality, cut the size by up to 99%",
+      "opt.lead": "At level 1 (keep quality) alone, already-compressed H.264 video drops <b>43–60%</b>, and large masters such as ProRes drop <b>94–99%</b>. You see the expected saving before you start, and a quality score <b>as a number</b> afterwards.",
+      "opt.c1": "4K ProRes 7.63 GB → about 366 MB (<b>95% ↓</b>) · FHD ProRes 3.77 GB → about 66.5 MB (<b>98% ↓</b>)",
+      "opt.c2": "H.264 1.04 GB → about 457 MB (<b>57% ↓</b>) · length, size, audio and subtitles checked automatically",
+      "opt.c3": "Originals are left in place and new files are written; an original only goes to the Recycle Bin if it shrank by more than 10%.",
+      "opt.savearia": "Shrinking 463 project clips totalling 189 GB at level 1 (keep quality) is expected to free about 140 GB (74%), leaving about 49 GB",
+      "opt.savetop1": "463 videos measured · level 1 (keep quality)",
+      "opt.savetop2": "about 74% saved",
+      "opt.before": "Before",
+      "opt.after": "After",
+      "opt.afteramt": "about 49 GB",
+      "opt.foot1": "<b>About 140 GB expected back</b> · 74% of the total ↓",
+      "opt.foot2": "ProRes up to 99% ↓ · H.264 43–60% ↓",
+      "sp1.k": "Quality check",
+      "sp1.p": "Scores the result against the original, so you don't have to judge by eye.",
+      "sp2.k": "Codec",
+      "sp2.p": "AV1 is tried first. At the same quality it gives the smallest file.",
+      "sp3.k": "Acceleration",
+      "sp3.p": "Uses your graphics card when it can, and falls back to the CPU when there isn't one.",
+      "sp4.k": "Project protection",
+      "sp4.h": "Work folders skipped",
+      "sp4.p": "Folders used by Premiere, After Effects, DaVinci, Blender, Unreal and Unity are left out of the list.",
+      "pr.title": "Free and Pro",
+      "pr.lead": "The free version is plenty for keeping a disk tidy. Pro is still being prepared.",
+      "pr.th.f": "Feature",
+      "pr.th.free": "Free",
+      "pr.th.pro": "Pro",
+      "pr.tag": "coming soon",
+      "pr.r1": "Space map · large files · search · by type",
+      "pr.unlimited": "Unlimited",
+      "pr.r2": "Cleanup · duplicates · long unused",
+      "pr.r3": "Shrink video & photos",
+      "pr.r3.free": "5 at a time",
+      "pr.r3.pro": "Whole folders",
+      "pr.r4": "Scheduled auto-shrink",
+      "pr.included": "Included",
+      "pr.r5": "Transparent compression (NTFS)",
+      "pr.r6": "Drive migration",
+      "pr.r7": "Projects · games tabs",
+      "pr.note": "<b>Pro is still being prepared.</b> Even on the free version you can <b>open and browse</b> transparent compression, drive migration and the project and game tabs — only the run button needs Pro.<br>Video and photo shrinking is free without limit if you do it 5 files at a time.",
+      "dl.h2": "Download",
+      "dl.lead": "Unzip it and double-click Lucent.exe. That's it — nothing gets installed.",
+      "dl.s1b": "Download the zip and unzip it",
+      "dl.s1s": "Keep the folder anywhere you like, even on a USB stick.",
+      "dl.s2b": "Double-click Lucent.exe",
+      "dl.s2s": "If \"Windows protected your PC\" appears, click [More info] and then [Run anyway]. The warning shows because the app isn't code-signed.",
+      "dl.s3b": "Pick a drive and click [Scan]",
+      "dl.s3s": "To see the whole drive accurately, click [Restart as administrator].",
+      "dl.ffmpeg": "<b style=\"color:var(--muted);font-weight:600\">About ffmpeg</b> — shrinking video uses the <code>ffmpeg.exe</code> in the same folder. It's inside the zip, so there's nothing extra to download. It is licensed under LGPL v3; see <code>THIRD-PARTY-NOTICES.txt</code> for details.",
+      "dl.req": "Requirements",
+      "dl.r.os": "OS",
+      "dl.r.osv": "Windows 10 / 11 (64-bit)",
+      "dl.r.size": "Size",
+      "dl.r.sizev": "about 56 MB",
+      "dl.r.runtime": "Runtime",
+      "dl.r.install": "Install",
+      "dl.r.installv": "None (run after unzipping)",
+      "dl.r.price": "Price",
+      "dl.r.pricev": "Free",
+      "dl.tiny": "Downloads as a zip · no install",
+      "faq.h2": "Frequently asked",
+      "faq.lead": "The five questions people ask most before downloading.",
+      "faq.q1": "Is it really free?",
+      "faq.a1": "Yes. The free version has no account, no ads and no time limit. Only video and photo shrinking is capped at 5 files at a time.",
+      "faq.q2": "What if I delete the wrong file?",
+      "faq.a2": "Deleted files go to the <b>Recycle Bin</b>, and [Undo cleanup] inside the app can bring them back. Mark important folders as [Protected folder] and no cleanup will touch them.",
+      "faq.q3": "Does shrinking hurt the quality?",
+      "faq.a3": "You choose the level. [Keep quality] is all but indistinguishable, while [Max saving] gives the smallest file. After shrinking, the VMAF score against the original is shown so you can judge for yourself.",
+      "faq.q4": "Windows says it's a virus.",
+      "faq.a4": "That warning appears because the app isn't code-signed. Click [More info], then [Run anyway]. If you'd still rather check, scan it on VirusTotal.",
+      "faq.q5": "Does it work on Mac or Linux?",
+      "faq.a5": "Windows only for now.",
+      "foot.info": "Disk space analysis · video compression for Windows<br><span class=\"mono\">Lucent 4.9.27</span> · Contact <a href=\"mailto:lucentdisk@gmail.com\">lucentdisk@gmail.com</a>",
+      "foot.docs": "Documents",
+      "foot.terms": "Terms of use",
+      "foot.notices": "Third-party notices",
+      "foot.contact": "Contact",
+      "foot.legal": "This app includes FFmpeg (LGPL v3) and the IBM Plex Sans KR font (OFL 1.1)."
+    },
+    ja: {
+      "skip": "本文へスキップ",
+      "brand.home": "Lucent ホーム",
+      "lang.group": "言語",
+      "nav.open": "メニューを開く",
+      "nav.close": "メニューを閉じる",
+      "nav.sections": "主なセクション",
+      "nav.screens": "画面",
+      "nav.features": "機能",
+      "nav.optimize": "動画を小さく",
+      "nav.pricing": "無料・Pro",
+      "nav.faq": "FAQ",
+      "nav.download": "ダウンロード",
+      "hero.title": "ドライブの無駄を、<br>地図で見つける",
+      "hero.sub": "どこに何が大きいかを地図で示し、消してよいものと消してはいけないものを分けます。動画と写真は<b>画質そのままで容量だけ</b>小さくします。",
+      "cta.download": "無料ダウンロード",
+      "hero.tour": "画面を見てみる",
+      "hero.meta": "Windows 10・11（64ビット）、インストール不要、<span class=\"mono\">約56MB</span>",
+      "hero.framebar1": "容量マップ · C:\\",
+      "hero.framebar2": "スキャン 100%",
+      "hero.imgalt": "Lucent の容量マップ画面。上に区分ごとの容量バー、下にフォルダーの大きさで分けたドライブの地図が広がっています。",
+      "cap.top1": "C:\\ 1.66 TB 使用中 · 空き 211 GB",
+      "cap.top2": "ファイル 1,003,558個 · 画面例",
+      "cap.bar": "ドライブ容量の構成バー",
+      "cap.rest": "その他",
+      "cap.free": "空き容量",
+      "cap.freelab": "空き",
+      "cap.aria.rest": "その他 292 GB",
+      "cap.aria.free": "空き容量 211 GB",
+      "cap.note.users": "いちばん大きいフォルダーは 낙원 600 GB",
+      "cap.note.programs": "いちばん大きいフォルダーは HotPlay 202 GB",
+      "cap.note.windows": "ほとんどが更新キャッシュとシステムファイルです",
+      "cap.note.rest": "NXON 50 GB、ProgramData 25.3 GB など",
+      "cap.note.free": "クリーンアップ提案からすぐ削除できるキャッシュ 10.3 GB を含みます",
+      "cap.read": "<b>全体</b> · <span class=\"mono\">1.66 TB</span> 使用中 · 空き <span class=\"mono\">211 GB</span>",
+      "cap.hint": "バーにカーソルを置くかタップすると、区分ごとの容量を表示します。",
+      "screens.title": "アプリの画面は5つ",
+      "screens.lead": "インストールせずに起動すると、すぐに表示される画面です。左から選ぶと大きく見られます。",
+      "screens.tablist": "アプリの画面",
+      "tab.map": "容量マップ",
+      "tab.large": "大きいファイル",
+      "tab.type": "種類別",
+      "tab.clean": "クリーンアップ提案",
+      "tab.shrink": "動画・写真を小さく",
+      "p1.imgalt": "容量マップ画面。ドライブをフォルダーの大きさで分けた地図と、クリーンアップのカードが表示されています。",
+      "p1.h3": "ドライブをフォルダーの大きさで分けて表示",
+      "p1.p": "大きいマスが大きいフォルダーです。どこを開くか探す必要はなく、目に入ったマスから押していけます。上のバーは Users・Program Files・空き容量のように、区分ごとの使用量を示します。",
+      "p1.f1": "空き 211 GB",
+      "p1.f2": "ファイル 1,003,558個",
+      "p1.f3": "スキャン 100%",
+      "p2.bar1": "大きいファイル · サイズ順",
+      "p2.bar2": "並べ替え・検索",
+      "p2.imgalt": "大きいファイルの画面。ドライブで最も大きいファイルをサイズ順に並べた一覧。",
+      "p2.h3": "大きいファイルから順に",
+      "p2.p": "動画やプロジェクトファイルなど、容量を食うものが上に来ます。パスと更新日時も表示され、検索で目的のファイルだけに絞り込めます。",
+      "p2.f1": "サイズ順に並べ替え",
+      "p2.f2": "名前・日付で並べ替え",
+      "p2.f3": "パスから直接開く",
+      "p3.bar1": "種類別 · 区分ごとの合計",
+      "p3.imgalt": "種類別の画面。動画・写真・書類などの種類ごとに容量を分けて表示しています。",
+      "p3.h3": "動画がどれだけ、写真がどれだけ",
+      "p3.p": "容量を種類ごとに分けて表示します。動画が大半なら動画から、写真が多いなら写真から手をつければ済みます。どこから始めるか悩む必要はありません。",
+      "p3.f1": "種類別の合計",
+      "p3.f2": "大きい区分から",
+      "p4.bar1": "クリーンアップ提案 · 安全レベル",
+      "p4.bar2": "ごみ箱へ移動",
+      "p4.imgalt": "クリーンアップ提案の画面。消してよいものと消してはいけないものを安全レベルで分けた一覧。",
+      "p4.h3": "消してよいものと、消してはいけないもの",
+      "p4.p": "一時ファイルやキャッシュのように消してよいものと、触ってはいけないものを安全レベルで分けて表示します。開発フォルダーとキャッシュには安全の印が付き、削除したファイルはごみ箱へ移動します。",
+      "p4.f1": "安全レベルを表示",
+      "p4.f2": "ごみ箱へ移動",
+      "p4.f3": "開発フォルダーを保護",
+      "p5.bar1": "動画・写真を小さく",
+      "p5.bar2": "レベル1 · 画質を保つ",
+      "p5.imgalt": "動画圧縮の画面。ファイルごとに減る見込み容量と画質スコアを示す一覧とプレビュー。",
+      "p5.h3": "レベル1だけでも最大95〜99%、平均74%まで小さくなります",
+      "p5.p": "見た目では違いがわかりにくいレベル1（画質を保つ）でも、H.264 の動画は43〜60%、ProRes などの高画質マスターは94〜99%まで減ります。463本（189 GB）なら約140 GB の確保が見込まれ、元のファイルはそのままに新しいファイルを作ります。",
+      "p5.f1": "189 GB から約140 GB を確保（74% ↓）",
+      "p5.f2": "ProRes 94〜99% ↓",
+      "p5.f3": "H.264 43〜60% ↓",
+      "feat.title": "容量が足りないときに手を伸ばす順番",
+      "feat.lead": "診断して、消して、小さくする。各段階で必要な画面だけを出すので、初めて起動しても何を押せばいいか迷いません。",
+      "feat.s1": "診断",
+      "feat.s1p": "まず、どこが大きいかを見ます。",
+      "feat.f1h": "容量マップ",
+      "feat.f1p": "ドライブ全体を四角いマスで表示します。大きいマスが大きいフォルダーなので、どこを開けばいいかすぐわかります。",
+      "feat.f2h": "大きいファイル · 種類別",
+      "feat.f2p": "容量の大きいファイルから、あるいは動画・写真・書類などの種類ごとにまとめて見られます。並べ替えと検索もできます。",
+      "feat.s2": "整理",
+      "feat.s2p": "消してよいものだけを選んで空けます。",
+      "feat.f3h": "クリーンアップ提案",
+      "feat.f3p": "一時ファイルやキャッシュのように消してよいものと、触ってはいけないものを<b>安全レベル</b>で分けて表示します。",
+      "feat.f4h": "重複ファイル",
+      "feat.f4p": "名前だけでなく<b>中身まで比べ</b>ます。組ごとに1つは残るようにしてあります。",
+      "feat.f5h": "長く使っていないもの",
+      "feat.f5p": "1年以上触っていない大きいファイルを集めます。消す前に、何なのかを先に見せます。",
+      "feat.s3": "小さくする",
+      "feat.s3p": "消すのは惜しい動画や写真は、容量だけ小さく。",
+      "feat.f6p": "元のファイルはそのままに、<b>新しいファイル</b>を作ります。圧縮後は長さ・サイズ・音声・字幕が合っているかを確かめ、10% を超えて小さくなったときだけ元ファイルをごみ箱へ送ります。",
+      "feat.more": "動画圧縮が画質を確かめる仕組み",
+      "feat.f6p2": "画質を保つ／レベル2／レベル3／自分で設定から選べます。試しに数本だけ回して、気に入ったらフォルダーごと回せば済みます。",
+      "feat.f6p3": "フォルダーを丸ごと選ぶとプレビューやレンダーファイルまで入るので、作業中のプロジェクトは一覧から外しておきます。",
+      "opt.h2": "画質はそのまま、容量は最大99%まで小さく",
+      "opt.lead": "レベル1（画質を保つ）だけでも、すでに圧縮済みの H.264 動画は<b>43〜60%</b>、ProRes などの大容量マスターは<b>94〜99%</b>まで減ります。圧縮前に見込みの削減量を、圧縮後には画質スコアを<b>数字で</b>示します。",
+      "opt.c1": "4K ProRes 7.63 GB → 約366 MB（<b>95% ↓</b>）· FHD ProRes 3.77 GB → 約66.5 MB（<b>98% ↓</b>）",
+      "opt.c2": "H.264 1.04 GB → 約457 MB（<b>57% ↓</b>）· 圧縮後に長さ・サイズ・音声・字幕を自動検証",
+      "opt.c3": "元ファイルはそのまま残して新しいファイルを作り、10% を超えて小さくなったときだけ元ファイルをごみ箱へ送ります。",
+      "opt.savearia": "プロジェクトの素材463本・189ギガバイトをレベル1（画質を保つ）で圧縮すると約140ギガバイト（74%）を確保し、約49ギガバイトだけが残る見込み",
+      "opt.savetop1": "動画463本の実測 · レベル1（画質を保つ）",
+      "opt.savetop2": "約74%削減",
+      "opt.before": "圧縮前",
+      "opt.after": "圧縮後",
+      "opt.afteramt": "約49 GB",
+      "opt.foot1": "<b>約140 GB の確保を見込む</b> · 全体の74% ↓",
+      "opt.foot2": "ProRes 最大99% ↓ · H.264 43〜60% ↓",
+      "sp1.k": "画質の検証",
+      "sp1.p": "元ファイルと結果をスコアで比べます。目で見て判断する必要はありません。",
+      "sp2.k": "コーデック",
+      "sp2.p": "AV1 を先に使います。同じ画質でいちばん小さいファイルになります。",
+      "sp3.k": "高速化",
+      "sp3.p": "グラフィックカードを自動で使います。ない場合は CPU で処理します。",
+      "sp4.k": "プロジェクト保護",
+      "sp4.h": "作業フォルダーは除外",
+      "sp4.p": "Premiere・After Effects・DaVinci・Blender・Unreal・Unity が使うフォルダーは一覧から外します。",
+      "pr.title": "無料版と Pro 版",
+      "pr.lead": "無料版だけでもディスクの整理には十分です。Pro 版はまだ準備中です。",
+      "pr.th.f": "機能",
+      "pr.th.free": "無料",
+      "pr.th.pro": "Pro",
+      "pr.tag": "準備中",
+      "pr.r1": "容量マップ · 大きいファイル · 検索 · 種類別",
+      "pr.unlimited": "無制限",
+      "pr.r2": "クリーンアップ提案 · 重複 · 長く使っていないもの",
+      "pr.r3": "動画・写真を小さく",
+      "pr.r3.free": "1回に5本",
+      "pr.r3.pro": "フォルダー一括",
+      "pr.r4": "予約の自動圧縮",
+      "pr.included": "提供",
+      "pr.r5": "透過圧縮（NTFS）",
+      "pr.r6": "ドライブ移行",
+      "pr.r7": "プロジェクト・ゲームタブ",
+      "pr.note": "<b>Pro 版はまだ準備中です。</b>無料版でも透過圧縮・ドライブ移行・プロジェクト・ゲームタブは<b>開いて中を見られます。</b>実行ボタンだけが Pro 版で動きます。<br>動画・写真の圧縮は5本ずつに分ければ、無料でいくらでも使えます。",
+      "dl.h2": "ダウンロード",
+      "dl.lead": "zip を展開して Lucent.exe をダブルクリックすれば終わりです。インストールはしません。",
+      "dl.s1b": "zip をダウンロードして展開します",
+      "dl.s1s": "フォルダーごとどこに置いてもかまいません。USB メモリに入れても大丈夫です。",
+      "dl.s2b": "Lucent.exe をダブルクリック",
+      "dl.s2s": "「Windows によって PC が保護されました」と出たら［詳細情報］を押し、［実行］を選んでください。署名のないプログラムのため表示される案内です。",
+      "dl.s3b": "ドライブを選んで［スキャン］",
+      "dl.s3s": "ドライブ全体を正確に見るには［管理者として再実行］を押してください。",
+      "dl.ffmpeg": "<b style=\"color:var(--muted);font-weight:600\">ffmpeg について</b> — 動画の圧縮には同じフォルダーの <code>ffmpeg.exe</code> を使います。zip に入っているので、別途ダウンロードする必要はありません。ライセンスは LGPL v3 で、詳しくは <code>THIRD-PARTY-NOTICES.txt</code> に記載しています。",
+      "dl.req": "動作環境",
+      "dl.r.os": "OS",
+      "dl.r.osv": "Windows 10 / 11（64ビット）",
+      "dl.r.size": "サイズ",
+      "dl.r.sizev": "約56MB",
+      "dl.r.runtime": "必要なランタイム",
+      "dl.r.install": "インストール",
+      "dl.r.installv": "なし（展開して実行）",
+      "dl.r.price": "価格",
+      "dl.r.pricev": "無料",
+      "dl.tiny": "zip でダウンロード · インストール不要",
+      "faq.h2": "よくある質問",
+      "faq.lead": "ダウンロード前によく聞かれる5つです。",
+      "faq.q1": "本当に無料ですか？",
+      "faq.a1": "はい。無料版はアカウントも広告も期間の制限もありません。動画・写真の圧縮だけが1回5本までです。",
+      "faq.q2": "間違ってファイルを消したら？",
+      "faq.a2": "削除したファイルは<b>ごみ箱</b>へ移動します。アプリ内の［整理を元に戻す］で復元することもできます。大事なフォルダーは［保管フォルダー］に指定しておけば、どの整理でも対象から外れます。",
+      "faq.q3": "圧縮すると画質は落ちますか？",
+      "faq.a3": "レベルを選べます。［画質を保つ］は見た目の違いがほとんどなく、［最大節約］は容量をいちばん減らします。圧縮後に VMAF スコアで元ファイルと比べて表示するので、ご自身で判断できます。",
+      "faq.q4": "Windows がウイルスだと警告します",
+      "faq.a4": "署名のないプログラムのため表示される警告です。［詳細情報］を押して［実行］を選べば進めます。それでも不安なら VirusTotal で検査してみてください。",
+      "faq.q5": "Mac や Linux でも使えますか？",
+      "faq.a5": "今は Windows のみです。",
+      "foot.info": "Windows 向けディスク容量の分析 · 動画圧縮<br><span class=\"mono\">Lucent 4.9.27</span> · お問い合わせ <a href=\"mailto:lucentdisk@gmail.com\">lucentdisk@gmail.com</a>",
+      "foot.docs": "ドキュメント",
+      "foot.terms": "利用規約",
+      "foot.notices": "第三者ライセンス",
+      "foot.contact": "お問い合わせ",
+      "foot.legal": "このアプリは FFmpeg（LGPL v3）と IBM Plex Sans KR フォント（OFL 1.1）を含みます。"
+    }
+  };
+
+  var META = {
+    en: {
+      title: "Lucent — Disk space analyzer & video compressor for Windows",
+      desc: "A Windows app that maps what's filling your drive and shrinks videos and photos without losing quality. No install needed. Free.",
+      ogTitle: "Lucent — See what's filling your drive, and shrink videos",
+      ogDesc: "A map of your drive's biggest folders. Shrink videos and photos without losing quality. No installation, free."
+    },
+    ja: {
+      title: "Lucent — ディスク容量の分析と動画圧縮（Windows）",
+      desc: "ドライブのどこに何が大きいかを地図で表示し、動画・写真を画質そのままで小さくする Windows アプリ。インストール不要、無料。",
+      ogTitle: "Lucent — ドライブがいっぱいな理由を地図で",
+      ogDesc: "ドライブのどこが大きいかを地図でひと目で。動画・写真は画質そのままで小さく。インストール不要、無料。"
+    }
+  };
+
+  var LANGS = ["ko", "en", "ja"];
+  var STORE = "lucent-lang";
+  var lang = "ko";
+  var readEl = document.getElementById("capRead");
+  var koRead = readEl ? readEl.innerHTML : "";
+  var metaDesc = document.querySelector('meta[name="description"]');
+  var ogTitle = document.querySelector('meta[property="og:title"]');
+  var ogDesc = document.querySelector('meta[property="og:description"]');
+  var koMeta = {
+    title: document.title,
+    desc: metaDesc ? metaDesc.getAttribute("content") : "",
+    ogTitle: ogTitle ? ogTitle.getAttribute("content") : "",
+    ogDesc: ogDesc ? ogDesc.getAttribute("content") : ""
+  };
+  var i18nText = [];
+  var i18nAttr = [];
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function(el){
+    i18nText.push({ el: el, key: el.getAttribute("data-i18n"), ko: el.innerHTML });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-alt],[data-i18n-aria-label]"), function(el){
+    if (el.hasAttribute("data-i18n-alt")) i18nAttr.push({ el: el, attr: "alt", key: el.getAttribute("data-i18n-alt"), ko: el.getAttribute("alt") || "" });
+    if (el.hasAttribute("data-i18n-aria-label")) i18nAttr.push({ el: el, attr: "aria-label", key: el.getAttribute("data-i18n-aria-label"), ko: el.getAttribute("aria-label") || "" });
+  });
+
+  function t(key){
+    if (lang === "ko" || !key) return null;
+    var d = I18N[lang];
+    return d && Object.prototype.hasOwnProperty.call(d, key) ? d[key] : null;
+  }
+
+  function capDefault(){ return t("cap.read") || koRead; }
+
+  function setMenuLabel(){
+    var tg = document.getElementById("navToggle");
+    if (!tg) return;
+    var open = tg.getAttribute("aria-expanded") === "true";
+    tg.setAttribute("aria-label", t(open ? "nav.close" : "nav.open") || (open ? "메뉴 닫기" : "메뉴 열기"));
+  }
+
+  function setMeta(){
+    var m = lang === "ko" ? koMeta : (META[lang] || koMeta);
+    document.title = m.title;
+    if (metaDesc) metaDesc.setAttribute("content", m.desc);
+    if (ogTitle) ogTitle.setAttribute("content", m.ogTitle);
+    if (ogDesc) ogDesc.setAttribute("content", m.ogDesc);
+  }
+
+  function rememberUrl(code){
+    try {
+      var u = new URL(window.location.href);
+      u.searchParams.set("lang", code);
+      window.history.replaceState(null, "", u.toString());
+    } catch(e){}
+  }
+
+  function applyLang(next, remember){
+    lang = LANGS.indexOf(next) >= 0 ? next : "ko";
+    document.documentElement.setAttribute("lang", lang);
+    i18nText.forEach(function(n){
+      var v = t(n.key);
+      n.el.innerHTML = (v == null ? n.ko : v);
+    });
+    i18nAttr.forEach(function(n){
+      var v = t(n.key);
+      n.el.setAttribute(n.attr, (v == null ? n.ko : v));
+    });
+    setMeta();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lang-btn]"), function(b){
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang-btn") === lang));
+    });
+    setMenuLabel();
+    if (readEl) readEl.innerHTML = capDefault();
+    if (remember){
+      try { window.localStorage.setItem(STORE, lang); } catch(e){}
+      rememberUrl(lang);
+    }
+  }
+
+  function pickLang(){
+    var q = "";
+    try { q = (new URLSearchParams(window.location.search)).get("lang") || ""; } catch(e){}
+    q = q.toLowerCase().slice(0, 2);
+    if (q === "jp") q = "ja";
+    if (q === "kr") q = "ko";
+    if (LANGS.indexOf(q) >= 0) return q;
+    try {
+      var saved = window.localStorage.getItem(STORE);
+      if (saved && LANGS.indexOf(saved) >= 0) return saved;
+    } catch(e){}
+    var nav = (navigator.language || "").toLowerCase();
+    if (nav.indexOf("ja") === 0) return "ja";
+    if (nav.indexOf("ko") === 0) return "ko";
+    return "en";
+  }
+
+  /* mobile nav */
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  function closeNav(){
+    toggle.setAttribute('aria-expanded','false');
+    links.setAttribute('data-open','false');
+    document.body.classList.remove('nav-open');
+    setMenuLabel();
+  }
+  toggle.addEventListener('click', function(){
+    var open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    setMenuLabel();
+    links.setAttribute('data-open', String(!open));
+    document.body.classList.toggle('nav-open', !open);
+  });
+  links.addEventListener('click', function(e){
+    if (e.target.closest('a')) closeNav();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeNav();
+  });
+
+  /* screenshot tabs */
+  var tablist = document.querySelector('[role="tablist"]');
+  var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+  function selectTab(index, focus){
+    tabs.forEach(function(tab, i){
+      var selected = i === index;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      var panel = document.getElementById(tab.getAttribute('aria-controls'));
+      if (!panel) return;
+      if (selected){
+        panel.hidden = false;
+        panel.classList.add('is-swapping');
+        window.setTimeout(function(){ panel.classList.remove('is-swapping'); }, 30);
+      } else {
+        panel.hidden = true;
+      }
+    });
+    if (focus) tabs[index].focus();
+  }
+  tabs.forEach(function(tab, i){
+    tab.addEventListener('click', function(){ selectTab(i, false); });
+    tab.addEventListener('keydown', function(e){
+      var next = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      if (next === null) return;
+      e.preventDefault();
+      selectTab(next, true);
+    });
+  });
+
+  /* capacity bar readout */
+  var read = document.getElementById('capRead');
+  Array.prototype.forEach.call(document.querySelectorAll('.seg'), function(seg){
+    function show(){
+      var name = t(seg.getAttribute('data-name-key')) || seg.getAttribute('data-name');
+      var note = t(seg.getAttribute('data-note-key')) || seg.getAttribute('data-note');
+      var html = '<b>' + name + '</b> · <span class="mono">' + seg.getAttribute('data-size') + '</span>';
+      if (note) html += ' · ' + note;
+      read.innerHTML = html;
+    }
+    function restore(){ read.innerHTML = capDefault(); }
+    seg.addEventListener('pointerenter', show);
+    seg.addEventListener('focus', show);
+    seg.addEventListener('pointerleave', restore);
+    seg.addEventListener('blur', restore);
+  });
+
+  /* language buttons */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lang-btn]'), function(btn){
+    btn.addEventListener('click', function(){ applyLang(btn.getAttribute('data-lang-btn'), true); });
+  });
+  applyLang(pickLang(), false);
+})();
+</script>
 </body>
 </html>
