@@ -22,9 +22,7 @@ jobs:
           ls -l app
           mkdir -p out
           unzip -q app/Lucent_app.zip -d out
-          mkdir -p outp
-          unzip -q app/Lucent_app_pro.zip -d outp
-          find out outp -type f | sort
+          find out -type f | sort
 
       - name: Fetch LGPL ffmpeg (BtbN build)
         run: |
@@ -34,20 +32,17 @@ jobs:
           unzip -q ff.zip -d ff
           SRC=$(find ff -name ffmpeg.exe -type f | head -1)
           cp "$SRC" out/Lucent_Free/ffmpeg.exe
-          cp "$SRC" outp/Lucent_Pro/ffmpeg.exe
-          ls -l out/Lucent_Free outp/Lucent_Pro
+          ls -l out/Lucent_Free
 
       - name: Make the release zips
         run: |
           set -e
           cd out
           zip -q -9 -r ../Lucent_v4.9.29_free.zip Lucent_Free
-          cd ../outp
-          zip -q -9 -r ../Lucent_v4.9.29_pro.zip Lucent_Pro
           cd ..
-          ls -l Lucent_v4.9.29_free.zip Lucent_v4.9.29_pro.zip
-          sha256sum Lucent_v4.9.29_free.zip Lucent_v4.9.29_pro.zip
-          python3 -c "import zipfile; [print(n, len(zipfile.ZipFile(n).namelist())) or (_ for _ in ()).throw(AssertionError()) if zipfile.ZipFile(n).testzip() else None for n in ['Lucent_v4.9.29_free.zip','Lucent_v4.9.29_pro.zip']]"
+          ls -l Lucent_v4.9.29_free.zip
+          sha256sum Lucent_v4.9.29_free.zip
+          python3 -c "import zipfile; z=zipfile.ZipFile('Lucent_v4.9.29_free.zip'); print(len(z.namelist())); assert not z.testzip()"
 
       - name: Publish release asset
         uses: softprops/action-gh-release@v2
@@ -65,14 +60,11 @@ jobs:
             - Tools and settings are under the gear button in the top bar
             - Every button on the top bar shares one height
             - Free edition: up to 5 videos/photos at a time
-            - Pro edition: no per-run limit
 
-            Each zip contains Lucent.exe and ffmpeg.exe.
+            The zip contains Lucent.exe and ffmpeg.exe.
 
             Website: https://lucentdisk.github.io/Lucent/
             Contact: lucentdisk@gmail.com
-          files: |
-            Lucent_v4.9.29_free.zip
-            Lucent_v4.9.29_pro.zip
+          files: Lucent_v4.9.29_free.zip
           draft: false
           prerelease: false
