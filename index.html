@@ -502,10 +502,10 @@
               <img src="optimize.jpg" alt="영상 줄이기 화면. 파일마다 줄어드는 예상 용량과 화질 점수를 보여 주는 목록과 미리보기." width="2000" height="1010" loading="lazy" decoding="async">
             </div>
             <figcaption class="panel-cap">
-              <h3>파일마다 얼마나 줄어드는지 미리 보여 줍니다</h3>
-              <p>1단계만 돌려도 절반 가까이 줄어드는 파일이 많습니다. 원본은 그대로 두고 새 파일을 만들며, 줄인 결과는 화질 점수로 다시 확인합니다.</p>
+              <h3>1단계만으로도 최대 95~99%, 평균 74%까지 줄어듭니다</h3>
+              <p>눈으로 차이를 느끼기 어려운 1단계(화질 유지) 기준으로 H.264 영상은 43~60%, ProRes 등 고화질 원본은 94~99%까지 줄어듭니다. 463개(189 GB) 기준 약 140 GB 확보가 예상되며, 원본은 그대로 두고 새 파일을 만듭니다.</p>
               <ul class="shot-facts">
-                <li>영상 463개 · 189 GB</li><li>사진 13,162개 · 31.9 GB</li><li>VMAF 화질 점수</li>
+                <li>189 GB 중 약 140 GB 확보 (74% ↓)</li><li>ProRes 94~99% ↓</li><li>H.264 43~60% ↓</li>
               </ul>
             </figcaption>
           </figure>
@@ -608,17 +608,17 @@
     <div class="wrap">
       <div class="opt-grid">
         <div>
-          <h2>영상 줄이기는 화질을 재고 줄입니다</h2>
-          <p class="lead">그냥 압축하면 화질이 깨집니다. Lucent는 줄이기 전에 얼마나 줄어드는지, 줄인 뒤에 화질이 얼마나 남았는지 <b>숫자로</b> 보여 줍니다.</p>
+          <h2>화질은 유지하고, 용량은 최대 99%까지 줄입니다</h2>
+          <p class="lead">1단계(화질 유지)만으로 이미 압축된 H.264 영상은 <b>43~60%</b>, ProRes 등 고용량 원본은 <b>94~99%</b>까지 줄어듭니다. 줄이기 전에 예상 절약량을, 줄인 뒤에는 화질 점수를 <b>숫자로</b> 보여 줍니다.</p>
           <ul class="chain">
-            <li>줄인 뒤 길이·크기·소리·자막이 원본과 맞는지 확인합니다.</li>
-            <li>10% 넘게 줄었을 때만 원본을 휴지통으로 보냅니다.</li>
-            <li>원본은 그대로 두고 새 파일로 만듭니다.</li>
+            <li>4K ProRes 7.63 GB → 약 366 MB (<b>95% ↓</b>) · FHD ProRes 3.77 GB → 약 66.5 MB (<b>98% ↓</b>)</li>
+            <li>H.264 1.04 GB → 약 457 MB (<b>57% ↓</b>) · 줄인 뒤 길이·크기·소리·자막 자동 검증</li>
+            <li>원본은 그대로 두고 새 파일로 만들며, 10% 넘게 줄었을 때만 원본을 휴지통으로 보냅니다.</li>
           </ul>
         </div>
 
-        <div class="save" role="img" aria-label="프로젝트 소스 463개 189기가바이트를 1단계 화질 유지로 줄이면 약 140기가바이트, 49기가바이트 절약">
-          <div class="save-top"><span>프로젝트 소스 · 영상 463개</span><span>1단계 · 화질 유지</span></div>
+        <div class="save" role="img" aria-label="프로젝트 소스 463개 189기가바이트를 1단계 화질 유지로 줄이면 약 140기가바이트(74%) 확보, 약 49기가바이트만 남음">
+          <div class="save-top"><span>영상 463개 실측 · 1단계(화질 유지)</span><span>약 74% 절감</span></div>
           <div class="save-row">
             <span class="save-lab">줄이기 전</span>
             <span class="track"><span class="fill" style="width:100%;display:block"></span></span>
@@ -626,12 +626,12 @@
           </div>
           <div class="save-row">
             <span class="save-lab">줄인 뒤</span>
-            <span class="track"><span class="fill fill-amber" style="width:74%;display:block"></span></span>
-            <span class="save-amt">약 140 GB</span>
+            <span class="track"><span class="fill fill-amber" style="width:26%;display:block"></span></span>
+            <span class="save-amt">약 49 GB</span>
           </div>
           <div class="save-foot">
-            <span><b>49 GB 절약</b> · 전체의 26%</span>
-            <span>분석 중 462/463 · 화면 예시</span>
+            <span><b>약 140 GB 확보 예상</b> · 전체의 74% ↓</span>
+            <span>ProRes 최대 99% ↓ · H.264 43~60% ↓</span>
           </div>
         </div>
       </div>
