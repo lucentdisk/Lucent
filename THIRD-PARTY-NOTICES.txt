@@ -26,7 +26,7 @@ This product includes third-party software listed below.
   (해당 커밋: n8.1.4-3-gdda796fddf)
 
   소스 코드 사본을 요청하시면 제공해 드립니다.
-  문의: (판매 페이지의 고객 문의처를 적어 주세요)
+  문의: lucentdisk@gmail.com
 
 FFmpeg는 이 프로그램과 별도의 실행 파일(ffmpeg.exe)로 배포되며,
 프로세스로 호출되어 사용됩니다.
