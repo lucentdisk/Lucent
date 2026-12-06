@@ -142,6 +142,12 @@
   .cap-read .mono{color:var(--text)}
   .cap-hint{margin:4px 0 0;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:0}
 
+  /* intro video */
+  .sec.intro{padding:clamp(48px,6vw,72px) 0}
+  .intro .frame{margin:0}
+  .intro video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#080B11}
+  .intro .frame-bar span:last-child{white-space:nowrap}
+
   /* sections */
   .sec{padding:clamp(60px,7.5vw,92px) 0}
   .sec + .sec{border-top:1px solid var(--line-soft)}
@@ -462,6 +468,22 @@
         <p class="cap-read" id="capRead" aria-live="polite"><b>전체</b> · <span class="mono">1.66 TB</span> 사용 중 · 남은 공간 <span class="mono">211 GB</span></p>
         <p class="cap-hint" data-i18n="cap.hint">막대에 마우스를 올리거나 탭하면 갈래별 크기를 보여 줍니다.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="sec intro" id="intro">
+    <div class="wrap">
+      <div class="sec-head stack">
+        <h2 data-i18n="intro.title">35초 소개 영상</h2>
+        <p class="lead" data-i18n="intro.lead">설치 없이 실행해서 드라이브 지도를 열고, 영상 용량을 줄이는 과정을 35초에 담았습니다. 내레이션 없이 화면의 텍스트로만 구성했습니다.</p>
+      </div>
+      <figure class="frame">
+        <div class="frame-bar">
+          <span data-i18n="intro.bar1">루센트 소개 · 35초</span>
+          <span class="mono" id="promoMeta">1920×1080 · KO</span>
+        </div>
+        <video id="promoVideo" controls playsinline preload="metadata" poster="hero.jpg" width="1920" height="1080" src="assets/lucent-launch-ko.mp4" aria-label="루센트 35초 소개 영상" data-i18n-aria-label="intro.video"></video>
+      </figure>
     </div>
   </section>
 
@@ -879,6 +901,10 @@
       "cap.note.free": "Includes 10.3 GB of cache you can clear straight from Cleanup suggestions",
       "cap.read": "<b>Total</b> · <span class=\"mono\">1.66 TB</span> used · <span class=\"mono\">211 GB</span> free",
       "cap.hint": "Hover or tap the bar to see how much each part takes.",
+      "intro.title": "A 35-second look at Lucent",
+      "intro.lead": "From running it with no install to a drive map and a smaller video, in 35 seconds. On-screen text only, no narration.",
+      "intro.bar1": "Lucent intro · 35 seconds",
+      "intro.video": "Lucent 35-second intro video",
       "screens.title": "Five screens of the app",
       "screens.lead": "These appear as soon as you run it — no install. Pick a screen on the left to see it larger.",
       "screens.tablist": "App screens",
@@ -1060,6 +1086,10 @@
       "cap.note.free": "クリーンアップ提案からすぐ削除できるキャッシュ 10.3 GB を含みます",
       "cap.read": "<b>全体</b> · <span class=\"mono\">1.66 TB</span> 使用中 · 空き <span class=\"mono\">211 GB</span>",
       "cap.hint": "バーにカーソルを置くかタップすると、区分ごとの容量を表示します。",
+      "intro.title": "35秒で見る Lucent",
+      "intro.lead": "インストール不要で起動し、容量マップを開いて動画を小さくするまでを35秒にまとめました。ナレーションはなく、画面のテキストで構成しています。",
+      "intro.bar1": "Lucent 紹介 · 35秒",
+      "intro.video": "Lucent 35秒紹介映像",
       "screens.title": "アプリの画面は5つ",
       "screens.lead": "インストールせずに起動すると、すぐに表示される画面です。左から選ぶと大きく見られます。",
       "screens.tablist": "アプリの画面",
@@ -1277,6 +1307,33 @@
     } catch(e){}
   }
 
+  var promoVideo = document.getElementById("promoVideo");
+  var promoMeta = document.getElementById("promoMeta");
+  var PROMO = {
+    ko: "assets/lucent-launch-ko.mp4",
+    en: "assets/lucent-launch-en.mp4",
+    ja: "assets/lucent-launch-ja.mp4"
+  };
+
+  /* the intro video follows the language: swap the file and keep the spot */
+  function setPromoVideo(){
+    if (promoMeta) promoMeta.textContent = "1920×1080 · " + lang.toUpperCase();
+    if (!promoVideo) return;
+    var src = PROMO[lang] || PROMO.ko;
+    if (promoVideo.getAttribute("src") === src) return;
+    var wasPlaying = !promoVideo.paused && !promoVideo.ended && promoVideo.readyState > 2;
+    var at = promoVideo.currentTime || 0;
+    if (at > 0 || wasPlaying){
+      promoVideo.addEventListener("loadedmetadata", function restore(){
+        promoVideo.removeEventListener("loadedmetadata", restore);
+        try { promoVideo.currentTime = Math.min(at, Math.max(0, (promoVideo.duration || at) - 0.25)); } catch(e){}
+        if (wasPlaying){ var p = promoVideo.play(); if (p && p.catch) p.catch(function(){}); }
+      });
+    }
+    promoVideo.setAttribute("src", src);
+    promoVideo.load();
+  }
+
   function applyLang(next, remember){
     lang = LANGS.indexOf(next) >= 0 ? next : "ko";
     document.documentElement.setAttribute("lang", lang);
@@ -1294,6 +1351,7 @@
     });
     setMenuLabel();
     if (readEl) readEl.innerHTML = capDefault();
+    setPromoVideo();
     if (remember){
       try { window.localStorage.setItem(STORE, lang); } catch(e){}
       rememberUrl(lang);
