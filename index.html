@@ -40,6 +40,7 @@
   body{
     margin:0;background:var(--bg);color:var(--text);
     font-family:var(--sans);font-size:16px;line-height:1.72;letter-spacing:-.01em;
+    word-break:keep-all;overflow-wrap:break-word;
     -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   }
   img{display:block;max-width:100%;height:auto}
@@ -179,13 +180,13 @@
   .chain li::before{content:"";position:absolute;left:2px;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--mint)}
   .save{border:1px solid var(--line);border-radius:10px;background:#0E131C;padding:20px 22px}
   .save-top{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:0;margin-bottom:18px}
-  .save-row{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:12px;align-items:center;margin-bottom:12px}
+  .save-row{display:grid;grid-template-columns:74px minmax(0,1fr) auto;grid-template-areas:"lab track amt";gap:12px;align-items:center;margin-bottom:12px}
   .save-row:last-of-type{margin-bottom:0}
-  .save-lab{font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:0}
-  .track{height:12px;border-radius:3px;background:#161E2C;overflow:hidden}
+  .save-lab{grid-area:lab;font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:0}
+  .track{grid-area:track;height:12px;border-radius:3px;background:#161E2C;overflow:hidden}
   .fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#3C78C2,#4C8DDB)}
   .fill-amber{background:linear-gradient(90deg,#C4832A,#E8A33D)}
-  .save-amt{font-family:var(--mono);font-size:12.5px;color:var(--text);letter-spacing:0}
+  .save-amt{grid-area:amt;font-family:var(--mono);font-size:12.5px;color:var(--text);letter-spacing:0}
   .save-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:0}
   .save-foot b{color:var(--mint);font-weight:500}
   .specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,4.5vw,54px);border-top:1px solid var(--line)}
@@ -197,7 +198,7 @@
 
   /* pricing */
   .table-wrap{overflow-x:auto;border-top:1px solid var(--line)}
-  table{width:100%;min-width:520px;border-collapse:collapse;font-size:14.5px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
   th,td{padding:14px 14px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top}
   th:first-child,td:first-child{padding-left:0}
   thead th{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--dim);letter-spacing:0;padding-top:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
@@ -316,16 +317,19 @@
   @media (max-width:560px){
     :root{--pad:18px}
     .cap-bar{height:46px}
-    .seg-windows,.seg-rest{display:none}
+    .seg{padding:0 7px}
+    .seg .lab{font-size:10.5px;letter-spacing:-.02em}
     .hero-actions .btn{flex:1 1 100%}
     .specs{grid-template-columns:1fr}
     .spec,.spec + .spec{border-left:0;padding-left:0}
     .spec:nth-child(n+2){border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
     .spec:nth-child(3){margin-top:18px}
-    .save-row{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}
-    .track{grid-column:1 / -1}
-    table{font-size:14px}
-    thead th,td{padding-left:8px;padding-right:8px}
+    .save-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lab amt" "track track";row-gap:8px}
+    table{font-size:13.5px}
+    thead th,td{padding:11px 6px}
+    thead th:first-child{width:50%}
+    thead th:nth-child(2),thead th:nth-child(3){width:25%}
+    thead th .tag{margin-left:2px;padding:0 4px;font-size:10px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
