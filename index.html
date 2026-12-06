@@ -1376,6 +1376,21 @@
     } catch(e){}
   }
 
+  /* links that leave this page for another page of the site keep the chosen language */
+  function carryLang(){
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function(a){
+      var href = a.getAttribute("href");
+      if (!href || href.charAt(0) === "#" || /^(mailto:|https?:|javascript:)/i.test(href)) return;
+      try {
+        var u = new URL(href, window.location.href);
+        if (u.origin !== window.location.origin) return;
+        if (lang === "ko") u.searchParams.delete("lang");
+        else u.searchParams.set("lang", lang);
+        a.setAttribute("href", u.pathname.split("/").pop() + (u.search || "") + (u.hash || ""));
+      } catch(e){}
+    });
+  }
+
   var promoVideo = document.getElementById("promoVideo");
   var promoMeta = document.getElementById("promoMeta");
   var PROMO = {
@@ -1421,6 +1436,7 @@
     setMenuLabel();
     if (readEl) readEl.innerHTML = capDefault();
     setPromoVideo();
+    carryLang();
     if (remember){
       try { window.localStorage.setItem(STORE, lang); } catch(e){}
       rememberUrl(lang);
