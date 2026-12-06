@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="logo.png">
+<title>Lucent (루센트) — 디스크 용량 분석 · 영상 줄이기</title>
+<meta name="description" content="드라이브 어디에 뭐가 큰지 한눈에 보고, 영상·사진 용량을 화질 그대로 줄이는 Windows 프로그램. 설치 없이 바로 실행, 무료.">
+<meta property="og:title" content="Lucent (루센트) — 디스크 용량 분석 · 영상 줄이기">
+<meta property="og:description" content="드라이브 어디에 뭐가 큰지 한눈에. 영상·사진 용량을 화질 그대로 줄이기. 설치 없이 실행, 무료.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#0F1420; --panel:#171E2C; --panel2:#1E2739;
+    --text:#E8EDF6; --muted:#93A0B8; --line:#2A3549;
+    --accent:#4C8DFF; --accent2:#7FB2FF; --safe:#5FCB9A; --warn:#F0B866;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"IBM Plex Sans KR","Pretendard",-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:940px; margin:0 auto; padding:0 22px}
+  a{color:var(--accent2)}
+
+  /* hero */
+  header{padding:72px 0 56px; text-align:center}
+  .logo{
+    display:inline-flex; align-items:center; gap:12px; margin-bottom:26px;
+    font-size:15px; letter-spacing:.14em; color:var(--muted); text-transform:uppercase;
+  }
+  .logo svg{width:34px;height:34px}
+  h1{
+    font-size:clamp(30px,5.4vw,50px); line-height:1.22; margin:0 0 18px;
+    letter-spacing:-.02em; font-weight:700;
+  }
+  h1 em{font-style:normal; color:var(--accent2)}
+  .sub{font-size:clamp(15px,2.2vw,19px); color:var(--muted); margin:0 auto 34px; max-width:620px}
+  .cta{
+    display:inline-block; background:var(--accent); color:#fff; text-decoration:none;
+    padding:16px 40px; border-radius:12px; font-weight:700; font-size:17px;
+    transition:transform .15s, background .15s;
+  }
+  .cta:hover{background:#3D7BEB; transform:translateY(-1px)}
+  .meta{margin-top:16px; font-size:13px; color:var(--muted)}
+  .meta b{color:var(--text); font-weight:600}
+
+  /* sections */
+  section{padding:56px 0; border-top:1px solid var(--line)}
+  h2{font-size:clamp(21px,3.2vw,29px); margin:0 0 8px; letter-spacing:-.01em}
+  .lead{color:var(--muted); margin:0 0 34px; font-size:15px}
+
+  .grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px 20px;
+  }
+  .card h3{margin:0 0 8px; font-size:16px; font-weight:700}
+  .card p{margin:0; font-size:14px; color:var(--muted); line-height:1.6}
+  .card .ico{font-size:20px; margin-bottom:10px; display:block}
+
+  /* compare */
+  table{width:100%; border-collapse:collapse; font-size:14.5px; margin-top:8px}
+  th,td{padding:13px 12px; text-align:left; border-bottom:1px solid var(--line)}
+  th{font-size:13px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.06em}
+  td:first-child{font-weight:600}
+  .yes{color:var(--safe); font-weight:700}
+  .no{color:var(--muted)}
+  .pro{color:var(--accent2); font-weight:700}
+
+  /* steps */
+  ol.steps{counter-reset:s; list-style:none; padding:0; margin:0}
+  ol.steps li{
+    counter-increment:s; position:relative; padding:0 0 22px 52px; font-size:15px;
+  }
+  ol.steps li::before{
+    content:counter(s); position:absolute; left:0; top:-2px;
+    width:32px;height:32px; border-radius:50%; background:var(--panel2);
+    border:1px solid var(--line); color:var(--accent2);
+    display:flex; align-items:center; justify-content:center;
+    font-size:14px; font-weight:700;
+  }
+  ol.steps li b{display:block; margin-bottom:2px}
+  ol.steps li span{color:var(--muted); font-size:14px}
+
+  /* screenshots */
+  .shot{
+    display:block; width:100%; height:auto; border-radius:14px; border:1px solid var(--line);
+    background:var(--panel); margin:0 0 14px;
+  }
+  .shot-hero{margin:0 auto 0; box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .shots{display:grid; gap:18px}
+  .shots figure{margin:0}
+  .shots figcaption{
+    margin-top:9px; font-size:13.5px; color:var(--muted); line-height:1.55;
+  }
+  .shots figcaption b{color:var(--text); font-weight:600}
+  @media(min-width:780px){ .shots{grid-template-columns:1fr 1fr} }
+
+  /* faq */
+  details{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:10px}
+  details summary{cursor:pointer; font-weight:600; font-size:15px; list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"＋ "; color:var(--accent2)}
+  details[open] summary::before{content:"－ "}
+  details p{margin:12px 0 0; color:var(--muted); font-size:14px}
+
+  .note{
+    background:var(--panel2); border-left:3px solid var(--warn);
+    border-radius:8px; padding:14px 18px; font-size:14px; color:var(--muted); margin-top:22px;
+  }
+  .note b{color:var(--text)}
+
+  footer{padding:44px 0 60px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); text-align:center}
+  footer a{color:var(--muted); text-decoration:none; border-bottom:1px solid var(--line)}
+  footer a:hover{color:var(--text)}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="logo">
+    <svg viewBox="0 0 108 108" aria-hidden="true">
+      <rect width="108" height="108" rx="24" fill="#15181D"/>
+      <rect x="32" y="24" width="15" height="60" rx="7.5" fill="#4C8DDB"/>
+      <rect x="32" y="69" width="46" height="15" rx="7.5" fill="#E8A33D"/>
+      <path d="M74 26 L76.6 33.4 L84 36 L76.6 38.6 L74 46 L71.4 38.6 L64 36 L71.4 33.4 Z" fill="#F4C46A"/>
+    </svg>
+    LUCENT
+  </div>
+  <h1>드라이브가 왜 꽉 찼는지,<br><em>한눈에</em> 보여 줍니다</h1>
+  <p class="sub">
+    어디에 뭐가 큰지 지도로 보여 주고, 지워도 되는 것과 지우면 안 되는 것을 갈라 줍니다.
+    영상·사진은 <b>화질 그대로 용량만</b> 줄입니다.
+  </p>
+  <a class="cta" href="#download">무료로 내려받기</a>
+  <p class="meta">Windows 10 / 11 · 설치 없음 · <b>무료</b></p>
+  <img class="shot shot-hero" src="hero.jpg" alt="Lucent 용량 지도 화면 — 드라이브를 폴더 크기대로 나눠 보여 주는 지도와 정리 추천 카드" width="2000" height="1087" loading="eager">
+</header>
+
+<section class="wrap">
+  <h2>화면으로 먼저 보기</h2>
+  <p class="lead">설치 없이 실행하면 바로 이 화면이 나옵니다. 실제 프로그램 화면 그대로입니다.</p>
+  <div class="shots">
+    <figure>
+      <img class="shot" src="bigfiles.jpg" alt="큰 파일 찾기 화면 — 드라이브에서 가장 큰 파일을 크기순으로 보여 주는 목록" width="2000" height="1043" loading="lazy">
+      <figcaption><b>큰 파일 찾기</b> — 어디에 뭐가 큰지 크기순으로. 영상·프로젝트 파일을 한 번에 골라냅니다.</figcaption>
+    </figure>
+    <figure>
+      <img class="shot" src="kinds.jpg" alt="종류별 화면 — 영상, 사진, 문서 같은 종류별로 용량을 나눠 보여 주는 화면" width="2000" height="1052" loading="lazy">
+      <figcaption><b>종류별로 보기</b> — 영상이 얼마, 사진이 얼마인지 갈래별로. 어디부터 손댈지 바로 정해집니다.</figcaption>
+    </figure>
+    <figure>
+      <img class="shot" src="clean.jpg" alt="정리 추천 화면 — 지워도 되는 것과 지우면 안 되는 것을 갈라 주는 목록" width="2000" height="1015" loading="lazy">
+      <figcaption><b>정리 추천</b> — 지워도 되는 것과 지우면 안 되는 것을 갈라 줍니다. 개발 폴더·캐시는 안전 표시.</figcaption>
+    </figure>
+    <figure>
+      <img class="shot" src="optimize.jpg" alt="영상 줄이기 화면 — 화질을 지키면서 용량을 줄이는 예상 결과를 보여 주는 목록" width="2000" height="1010" loading="lazy">
+      <figcaption><b>영상·사진 줄이기</b> — 파일마다 얼마나 줄어드는지 미리 보여 줍니다. 원본은 그대로 두고 새 파일로 만듭니다.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>이런 걸 해 줍니다</h2>
+  <p class="lead">용량이 부족할 때 실제로 손이 가는 순서대로 만들었습니다.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="ico">🗺️</span>
+      <h3>용량 지도</h3>
+      <p>드라이브 전체를 네모 칸으로 보여 줍니다. 큰 칸이 큰 폴더예요. 어디를 열어야 할지 바로 보입니다.</p>
+    </div>
+    <div class="card">
+      <span class="ico">🔍</span>
+      <h3>큰 파일 · 종류별</h3>
+      <p>용량 큰 파일부터, 또는 영상·사진·문서처럼 종류별로 모아 봅니다. 정렬과 검색이 됩니다.</p>
+    </div>
+    <div class="card">
+      <span class="ico">🧹</span>
+      <h3>정리 추천</h3>
+      <p>임시 파일·캐시처럼 지워도 되는 것과, 건드리면 안 되는 것을 <b>안전 등급</b>으로 나눠 보여 줍니다.</p>
+    </div>
+    <div class="card">
+      <span class="ico">👯</span>
+      <h3>중복 파일</h3>
+      <p>이름만 같은 게 아니라 <b>내용까지 비교</b>합니다. 묶음마다 하나는 남기도록 막아 둡니다.</p>
+    </div>
+    <div class="card">
+      <span class="ico">🕰️</span>
+      <h3>오래 안 쓴 것</h3>
+      <p>1년 넘게 안 건드린 큰 파일을 모읍니다. 지우기 전에 무엇인지 먼저 보여 줍니다.</p>
+    </div>
+    <div class="card">
+      <span class="ico">🎬</span>
+      <h3>영상 · 사진 줄이기</h3>
+      <p>원본은 두고 <b>새 파일</b>을 만듭니다. 줄인 뒤 길이·크기·소리·자막이 맞는지 확인하고, 10% 넘게 줄었을 때만 원본을 휴지통으로 보냅니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>영상 줄이기가 다른 점</h2>
+  <p class="lead">그냥 압축하면 화질이 깨집니다. Lucent는 줄이기 전에 화질을 재 봅니다.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>화질을 숫자로 확인</h3>
+      <p>VMAF·SSIM으로 원본과 결과를 비교해 점수로 보여 줍니다. 눈으로만 판단하지 않아도 됩니다.</p>
+    </div>
+    <div class="card">
+      <h3>그래픽카드가 있으면 빠르게</h3>
+      <p>엔비디아·AMD·인텔 그래픽카드를 알아서 씁니다. 없으면 CPU로 돌립니다.</p>
+    </div>
+    <div class="card">
+      <h3>가장 작게 만들기</h3>
+      <p>AV1(SVT-AV1)을 먼저 씁니다. 같은 화질에서 가장 작은 파일이 나옵니다.</p>
+    </div>
+    <div class="card">
+      <h3>프로젝트를 안 깨뜨림</h3>
+      <p>프리미어·애프터이펙트·다빈치·블렌더·언리얼·유니티가 쓰는 폴더는 목록에서 뺍니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>무료판과 Pro 판</h2>
+  <p class="lead">무료판만으로도 디스크 정리는 충분히 됩니다.</p>
+  <table>
+    <thead>
+      <tr><th>기능</th><th>무료</th><th>Pro</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>용량 지도 · 큰 파일 · 검색 · 종류별</td><td class="yes">무제한</td><td class="yes">무제한</td></tr>
+      <tr><td>정리 추천 · 중복 · 오래 안 쓴 것</td><td class="yes">무제한</td><td class="yes">무제한</td></tr>
+      <tr><td>영상·사진 줄이기</td><td>한 번에 5개</td><td class="pro">폴더 일괄</td></tr>
+      <tr><td>예약 자동 줄이기</td><td class="no">—</td><td class="pro">제공</td></tr>
+      <tr><td>투명 압축 (NTFS)</td><td class="no">—</td><td class="pro">제공</td></tr>
+      <tr><td>드라이브 이사</td><td class="no">—</td><td class="pro">제공</td></tr>
+      <tr><td>프로젝트 · 게임 탭</td><td class="no">—</td><td class="pro">제공</td></tr>
+    </tbody>
+  </table>
+  <p class="note">
+    <b>Pro 판은 아직 준비 중입니다.</b> 무료판에서도 투명 압축·드라이브 이사·프로젝트·게임 탭은 <b>열어서 둘러볼 수 있습니다.</b> 실행 버튼만 Pro 판에서 동작해요.<br>
+    영상·사진 줄이기는 5개씩 나눠 하시면 무료로 얼마든지 쓸 수 있습니다.
+  </p>
+</section>
+
+<section class="wrap" id="download">
+  <h2>내려받기</h2>
+  <p class="lead">압축을 풀고 Lucent.exe를 더블클릭하면 끝입니다. 설치하지 않습니다.</p>
+  <ol class="steps">
+    <li><b>zip 파일을 받아 압축을 풉니다</b><span>폴더째로 아무 데나 두면 됩니다. USB에 넣어도 돼요.</span></li>
+    <li><b>Lucent.exe를 더블클릭</b><span>"Windows의 PC 보호" 창이 뜨면 [추가 정보] → [실행]을 누르세요. 서명하지 않은 프로그램이라 나오는 안내입니다.</span></li>
+    <li><b>드라이브를 고르고 [스캔]</b><span>드라이브 전체를 정확히 보려면 [관리자 권한으로 다시 실행]을 누르세요.</span></li>
+  </ol>
+  <p style="margin-top:28px">
+    <a class="cta" href="https://github.com/lucentdisk/Lucent/releases/latest">내려받기 (zip)</a>
+  </p>
+  <p class="meta">Windows 10 / 11 (64비트) · 약 56MB · .NET Framework 4.8 (윈도우 기본 포함)</p>
+
+  <div class="note">
+    <b>ffmpeg 안내</b> — 영상 줄이기는 같은 폴더의 <code>ffmpeg.exe</code>를 씁니다.
+    zip에 들어 있으니 따로 받지 않으셔도 됩니다. 라이선스는 LGPL v3이며 자세한 내용은 <code>THIRD-PARTY-NOTICES.txt</code>에 있습니다.
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>자주 묻는 것</h2>
+  <details>
+    <summary>정말 무료인가요?</summary>
+    <p>네. 무료판은 계정도, 광고도, 사용 기간 제한도 없습니다. 영상·사진 줄이기만 한 번에 5개까지입니다.</p>
+  </details>
+  <details>
+    <summary>파일을 잘못 지우면 어쩌죠?</summary>
+    <p>지운 파일은 <b>휴지통</b>으로 갑니다. 프로그램 안의 [정리 되돌리기]로 되살릴 수도 있습니다. 중요한 폴더는 [보관 폴더]로 지정하면 어떤 정리에서도 빠집니다.</p>
+  </details>
+  <details>
+    <summary>영상 줄이면 화질이 나빠지나요?</summary>
+    <p>단계를 고를 수 있습니다. [화질 유지]는 눈에 띄는 차이가 거의 없고, [최대 절약]은 용량을 가장 많이 줄입니다. 줄인 뒤 VMAF 점수로 원본과 비교해 보여 주니 직접 판단하실 수 있습니다.</p>
+  </details>
+  <details>
+    <summary>윈도우가 바이러스라고 하는데요?</summary>
+    <p>서명하지 않은 프로그램이라 나오는 경고입니다. [추가 정보] → [실행]을 누르면 됩니다. 그래도 불안하시면 VirusTotal에서 검사해 보세요.</p>
+  </details>
+  <details>
+    <summary>맥이나 리눅스에서도 되나요?</summary>
+    <p>지금은 윈도우만 됩니다.</p>
+  </details>
+</section>
+
+<footer class="wrap">
+  <p>
+    Lucent 4.9.27 · 만든 사람 (이름/연락처를 적어 주세요)<br>
+    <a href="약관.txt">사용 약관</a> · <a href="THIRD-PARTY-NOTICES.txt">제3자 고지</a> · <a href="mailto:lucentdisk@gmail.com">문의</a>
+  </p>
+  <p style="margin-top:14px; font-size:12px">
+    이 프로그램은 FFmpeg(LGPL v3)와 IBM Plex Sans KR 폰트(OFL 1.1)를 포함합니다.
+  </p>
+</footer>
+
+</body>
+</html>
