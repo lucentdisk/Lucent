@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0E14">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="logo.png">
+<title>사용 약관 — Lucent (루센트)</title>
+<meta name="description" content="Lucent 무료판 사용 약관. 사용 허락, 무료판의 범위, 하지 말아야 할 것, 파일 처리에 대한 책임, 보증의 한계, 제3자 소프트웨어 안내.">
+<link rel="canonical" href="https://lucentdisk.github.io/Lucent/terms.html">
+<link rel="alternate" hreflang="ko" href="https://lucentdisk.github.io/Lucent/terms.html">
+<link rel="alternate" hreflang="en" href="https://lucentdisk.github.io/Lucent/terms.html?lang=en">
+<link rel="alternate" hreflang="ja" href="https://lucentdisk.github.io/Lucent/terms.html?lang=ja">
+<link rel="alternate" hreflang="x-default" href="https://lucentdisk.github.io/Lucent/terms.html">
+<meta property="og:title" content="사용 약관 — Lucent (루센트)">
+<meta property="og:description" content="Lucent 무료판의 사용 조건입니다. 원문(약관.txt)의 문구를 그대로 옮겨 읽기 쉽게 정리한 문서입니다.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://lucentdisk.github.io/Lucent/hero.jpg">
+<meta property="og:url" content="https://lucentdisk.github.io/Lucent/terms.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --bg:#0B0E14;
+    --s1:#121722;
+    --s2:#182030;
+    --card:#131A26;
+    --line:#232D40;
+    --line-soft:#1B2331;
+    --text:#E8EDF6;
+    --muted:#94A2B8;
+    --dim:#74829A;
+    --blue:#4C8DDB;
+    --blue-lt:#7FB2FF;
+    --amber:#E8A33D;
+    --mint:#4EBF8E;
+    --max:1080px;
+    --pad:24px;
+    --sans:"IBM Plex Sans KR",Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:var(--sans);font-size:16px;line-height:1.72;letter-spacing:-.01em;
+    word-break:keep-all;overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  html[lang="ja"] body{
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",var(--sans);
+    word-break:normal;line-break:strict;letter-spacing:0;
+  }
+  html[lang="en"] body{letter-spacing:0}
+  a{color:var(--blue-lt);text-decoration-thickness:1px;text-underline-offset:3px}
+  a:hover{color:#A9CBFF}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  code{font-family:var(--mono);font-size:12.5px;color:var(--muted);background:var(--s2);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere;letter-spacing:0}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--blue);color:#08101C;padding:10px 16px;z-index:100}
+  .skip:focus{left:12px;top:12px;border-radius:6px}
+  :focus-visible{outline:2px solid var(--blue-lt);outline-offset:2px;border-radius:3px}
+  .topline{position:fixed;top:0;left:0;right:0;height:2px;z-index:70;background:linear-gradient(90deg,var(--blue),#7FB2FF 42%,var(--amber));opacity:.85}
+
+  /* buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    background:#2F6FC4;color:#fff;border:1px solid transparent;border-radius:8px;
+    padding:14px 22px;font-family:inherit;font-size:15px;font-weight:600;letter-spacing:-.01em;
+    text-decoration:none;cursor:pointer;transition:background .18s ease,transform .18s ease,border-color .18s ease;
+  }
+  .btn:hover{background:#2A63B0;color:#fff}
+  .btn:active{transform:translateY(1px)}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{background:var(--s2);border-color:#33415A;color:var(--text)}
+  .btn-sm{padding:9px 14px;font-size:14px;border-radius:7px}
+  .btn svg{width:15px;height:15px;flex:0 0 15px}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:60;background:rgba(11,14,20,.9);backdrop-filter:blur(14px) saturate(130%);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;gap:12px;height:64px}
+  .brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:600;font-size:17px;letter-spacing:-.01em;margin-right:auto}
+  .brand:hover{color:var(--text)}
+  .brand svg{width:27px;height:27px;flex:0 0 27px}
+  .crumb{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:0;white-space:nowrap}
+  .crumb b{color:var(--muted);font-weight:500}
+  .lang{display:inline-flex;align-items:center;gap:1px;padding:2px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.02)}
+  .lang button{
+    appearance:none;background:none;border:0;border-radius:5px;padding:4px 7px;
+    font-family:var(--mono);font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0;
+    color:var(--dim);cursor:pointer;transition:color .15s,background .15s;
+  }
+  .lang button:hover{color:var(--text);background:rgba(255,255,255,.05)}
+  .lang button[aria-pressed="true"]{background:var(--s2);color:var(--text)}
+
+  /* document head */
+  .head{padding:clamp(34px,4.8vw,60px) 0 clamp(24px,3.2vw,34px)}
+  .eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+  .eyebrow::before{content:"";width:20px;height:1px;background:var(--blue)}
+  .head h1{margin:0;font-size:clamp(1.8rem,3.6vw,2.65rem);line-height:1.26;font-weight:700;letter-spacing:-.04em;text-wrap:balance}
+  .head h1 .badge{
+    display:inline-block;vertical-align:.32em;margin-left:10px;padding:3px 9px;
+    border:1px solid rgba(232,163,61,.42);border-radius:999px;color:var(--amber);
+    font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;
+  }
+  .head .sub{margin:14px 0 0;font-size:15px;line-height:1.65;color:var(--muted);letter-spacing:0}
+  .meta{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:20px 0 0;padding:0;font-family:var(--mono);font-size:11.5px;letter-spacing:0;color:var(--dim)}
+  .meta li{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:5px;background:rgba(255,255,255,.02);padding:4px 9px}
+  .meta b{color:var(--muted);font-weight:500}
+  .banner{display:none;margin:20px 0 0;max-width:62em;padding:11px 16px;border:1px solid var(--line);border-left:2px solid var(--blue);border-radius:0 8px 8px 0;background:var(--s1);font-size:13.5px;line-height:1.68;color:var(--muted)}
+  html:not([lang="ko"]) .banner{display:block}
+
+  /* layout */
+  .body-grid{display:grid;grid-template-columns:214px minmax(0,1fr);gap:clamp(22px,4vw,52px);align-items:start;padding:clamp(28px,4vw,44px) 0 clamp(52px,7vw,84px);border-top:1px solid var(--line-soft)}
+  .toc{position:sticky;top:88px}
+  .toc .k{display:block;margin:0 0 10px 14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--dim)}
+  .toc a{
+    display:block;padding:7px 0 7px 13px;border-left:1px solid var(--line);
+    color:var(--muted);text-decoration:none;font-size:13.5px;line-height:1.5;
+    transition:color .15s,border-color .15s,background .15s;
+  }
+  .toc a:hover{color:var(--text);background:linear-gradient(90deg,rgba(255,255,255,.035),transparent)}
+  .toc a.is-active{color:var(--text);border-left:2px solid var(--blue);padding-left:12px;background:linear-gradient(90deg,rgba(76,141,219,.12),rgba(76,141,219,0) 92%)}
+  .toc a .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-right:7px;letter-spacing:0}
+  .toc a.is-active .n{color:var(--blue)}
+
+  /* document card */
+  .doc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3.2vw,38px);box-shadow:0 22px 55px rgba(0,0,0,.3)}
+  .doc .preamble{margin:0 0 4px;font-size:15.5px;line-height:1.82;color:var(--muted)}
+  .doc .preamble b{color:var(--text);font-weight:600}
+  .doc section{padding:clamp(20px,2.6vw,28px) 0;border-top:1px solid var(--line-soft)}
+  .doc section:first-of-type{border-top:0;padding-top:clamp(18px,2.2vw,24px)}
+  .doc h2{display:flex;align-items:baseline;gap:11px;margin:0;font-size:1.05rem;line-height:1.5;font-weight:600;letter-spacing:-.02em}
+  .doc h2 .n{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--blue);letter-spacing:0;flex:0 0 auto}
+  .doc ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
+  .doc li{position:relative;padding-left:15px;font-size:14.8px;line-height:1.78;color:var(--muted)}
+  .doc li::before{content:"";position:absolute;left:2px;top:.78em;width:4px;height:4px;border-radius:1px;background:#33507A}
+  .doc li b{color:var(--text);font-weight:600}
+  .doc p{margin:12px 0 0;font-size:14.8px;line-height:1.78;color:var(--muted)}
+  .doc .addr{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:#0E131C;font-family:var(--mono);font-size:13px;letter-spacing:0}
+  .doc .addr a{text-decoration:none}
+
+  /* doc footer */
+  .doc-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:clamp(22px,2.8vw,30px);padding-top:20px;border-top:1px solid var(--line-soft)}
+  .ghostlink{
+    display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid var(--line);border-radius:7px;
+    color:var(--muted);text-decoration:none;font-size:13px;transition:color .15s,border-color .15s,background .15s;
+  }
+  .ghostlink:hover{color:var(--text);border-color:#33415A;background:var(--s2)}
+  .ghostlink .mono{font-size:11.5px;color:var(--dim)}
+  .ghostlink:hover .mono{color:var(--muted)}
+
+  /* related */
+  .related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:clamp(26px,3.4vw,38px)}
+  .related a{
+    display:block;padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:var(--s1);
+    text-decoration:none;color:var(--text);transition:border-color .18s,background .18s,transform .18s;
+  }
+  .related a:hover{background:#151C29;border-color:#33415A;color:var(--text);transform:translateY(-1px)}
+  .related .k{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--dim);margin-bottom:7px}
+  .related strong{display:block;font-size:15px;font-weight:600;letter-spacing:-.02em}
+  .related .d{display:block;margin-top:5px;font-size:13px;line-height:1.6;color:var(--muted)}
+
+  /* footer */
+  .foot{border-top:1px solid var(--line);padding:38px 0 56px;font-size:13px;color:var(--dim)}
+  .foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:28px;flex-wrap:wrap}
+  .foot-brand{display:flex;align-items:center;gap:11px;color:var(--text);font-size:16px;font-weight:600}
+  .foot-brand svg{width:26px;height:26px}
+  .foot-brand .ver{font-family:var(--mono);font-size:11.5px;font-weight:400;color:var(--dim);padding:2px 6px;border:1px solid var(--line);border-radius:4px}
+  .foot-info{margin:10px 0 0;font-size:13px;color:var(--dim);line-height:1.7}
+  .foot-info a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  .foot-info a:hover{color:var(--text)}
+  .foot-links{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13.5px}
+  .foot-links a{color:var(--muted);text-decoration:none}
+  .foot-links a:hover{color:var(--text)}
+  .foot-links a[aria-current="page"]{color:var(--text);border-bottom:1px solid var(--blue)}
+  .foot-legal{margin:26px 0 0;padding-top:18px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--dim);line-height:1.7}
+
+  /* motion */
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .head > .wrap > *{animation:rise .5s cubic-bezier(.22,.68,.2,1) both}
+  .head > .wrap > *:nth-child(2){animation-delay:.05s}
+  .head > .wrap > *:nth-child(3){animation-delay:.1s}
+  .head > .wrap > *:nth-child(4){animation-delay:.15s}
+
+  /* responsive */
+  @media (max-width:900px){
+    .crumb{display:none}
+    .body-grid{grid-template-columns:1fr;gap:18px}
+    .toc{
+      position:static;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;
+      border-bottom:1px solid var(--line);padding-bottom:0;margin-bottom:2px;
+    }
+    .toc::-webkit-scrollbar{display:none}
+    .toc .k{display:none}
+    .toc a{margin:0 2px -1px 0;border-left:0;border-bottom:2px solid transparent;padding:9px 11px;white-space:nowrap;border-radius:6px 6px 0 0;font-size:13px}
+    .toc a.is-active{border-left:0;border-bottom-color:var(--blue);padding-left:11px;background:none}
+    .toc a .n{display:none}
+    .related{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    :root{--pad:18px}
+    .lang button{padding:4px 5px;font-size:10.5px}
+    .brand .name{display:none}
+    .btn-sm{padding:8px 11px;font-size:13px}
+    .head h1 .badge{display:block;width:fit-content;margin:10px 0 0;vertical-align:0}
+    .doc{padding:18px 16px}
+    .doc li,.doc p{font-size:14.2px}
+    .foot-links{font-size:13px;gap:8px 18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PXV9SY8CW5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PXV9SY8CW5');
+</script>
+</head>
+<body>
+<div class="topline" aria-hidden="true"></div>
+<a class="skip" href="#doc" data-i18n="skip">본문으로 바로 가기</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="Lucent 홈" data-i18n-aria-label="brand.home">
+      <svg viewBox="0 0 108 108" aria-hidden="true">
+        <rect width="108" height="108" rx="24" fill="#15181D"/>
+        <rect x="32" y="24" width="15" height="60" rx="7.5" fill="#4C8DDB"/>
+        <rect x="32" y="69" width="46" height="15" rx="7.5" fill="#E8A33D"/>
+        <path d="M74 26 L76.6 33.4 L84 36 L76.6 38.6 L74 46 L71.4 38.6 L64 36 L71.4 33.4 Z" fill="#F4C46A"/>
+      </svg>
+      <span class="name">Lucent</span>
+    </a>
+    <span class="crumb">/ <b data-i18n="crumb.terms">사용 약관</b></span>
+    <div class="lang" role="group" aria-label="언어" data-i18n-aria-label="lang.group">
+      <button type="button" data-lang-btn="ko" aria-pressed="true" lang="ko">KO</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false" lang="en">EN</button>
+      <button type="button" data-lang-btn="ja" aria-pressed="false" lang="ja">JA</button>
+    </div>
+    <a class="btn btn-ghost btn-sm" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5l-7 7 7 7M3 12h18"/></svg>
+      <span data-i18n="back">홈으로 돌아가기</span>
+    </a>
+  </div>
+</header>
+
+<main id="doc">
+  <section class="head">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="terms.eyebrow">LUCENT · 법적 고지</p>
+      <h1><span data-i18n="terms.title">Lucent (루센트) 사용 약관</span><span class="badge" data-i18n="terms.badge">무료판</span></h1>
+      <p class="sub">Lucent Free Edition — End User License Agreement</p>
+      <ul class="meta">
+        <li><b data-i18n="meta.updated">최종 수정</b> <span>2026-12-05</span></li>
+        <li><b data-i18n="meta.contact">문의</b> <a href="mailto:lucentdisk@gmail.com" style="text-decoration:none">lucentdisk@gmail.com</a></li>
+      </ul>
+      <p class="banner" data-i18n="banner">본문은 프로그램에 포함된 한국어 원문을 그대로 옮겼습니다. 화면 위쪽의 안내와 제목만 선택한 언어로 바뀌며, 기준이 되는 것은 한국어 원문입니다.</p>
+    </div>
+  </section>
+
+  <div class="wrap body-grid">
+    <nav class="toc" aria-label="목차" data-i18n-aria-label="toc.label">
+      <span class="k">INDEX</span>
+      <a href="#s1"><span class="n">01</span>사용 허락</a>
+      <a href="#s2"><span class="n">02</span>무료판의 범위</a>
+      <a href="#s3"><span class="n">03</span>하지 말아야 할 것</a>
+      <a href="#s4"><span class="n">04</span>파일 처리에 대한 책임</a>
+      <a href="#s5"><span class="n">05</span>보증의 한계</a>
+      <a href="#s6"><span class="n">06</span>제3자 소프트웨어</a>
+      <a href="#s7"><span class="n">07</span>문의</a>
+    </nav>
+
+    <article class="doc">
+      <p class="preamble">이 약관은 Lucent 무료판(이하 "프로그램")의 사용 조건입니다.<br>프로그램을 내려받거나 실행하면 아래 내용에 동의한 것으로 봅니다.</p>
+
+      <section id="s1">
+        <h2><span class="n">01</span>사용 허락</h2>
+        <ul>
+          <li>개인적, 비상업적 용도로 무료로 사용할 수 있습니다.</li>
+          <li>회사·단체에서 업무용으로 쓰려면 별도 문의해 주세요.</li>
+        </ul>
+      </section>
+
+      <section id="s2">
+        <h2><span class="n">02</span>무료판의 범위</h2>
+        <ul>
+          <li>무료판은 영상·사진 줄이기를 한 번에 5개까지 할 수 있습니다.</li>
+          <li>폴더 일괄 줄이기, 예약 자동 최적화, 투명 압축, 드라이브 이사, 프로젝트·게임 탭은 Pro 판에서 제공됩니다.</li>
+          <li>무료판의 기능과 범위는 사전 고지 없이 바뀔 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section id="s3">
+        <h2><span class="n">03</span>하지 말아야 할 것</h2>
+        <ul>
+          <li>프로그램을 판매하거나, 유료로 재배포하지 마세요.</li>
+          <li>프로그램을 수정해 만든 것을 Lucent 이름으로 배포하지 마세요.</li>
+          <li>무료판의 기능 제한을 없애서 재배포하지 마세요.</li>
+        </ul>
+      </section>
+
+      <section id="s4">
+        <h2><span class="n">04</span>파일 처리에 대한 책임</h2>
+        <ul>
+          <li>이 프로그램은 사용자의 디스크 파일을 읽고, 사용자가 지정한 파일을 변환·이동·압축·삭제(휴지통)합니다.</li>
+          <li>프로그램은 원본을 함부로 덮어쓰지 않도록 설계되었으나, 작업 전 중요한 파일은 직접 백업해 두시길 권합니다.</li>
+          <li>파일 손실·손상에 대비해 [보관 폴더] 기능을 쓰시길 권장합니다.</li>
+        </ul>
+      </section>
+
+      <section id="s5">
+        <h2><span class="n">05</span>보증의 한계</h2>
+        <ul>
+          <li>프로그램은 "있는 그대로" 제공됩니다. 특정 목적에 맞는다거나 오류가 없다는 보증은 하지 않습니다.</li>
+          <li>프로그램 사용으로 생긴 손해에 대해 제작자는 책임지지 않습니다. 다만 이 조항은 관련 법령이 허용하는 범위에서만 적용됩니다.</li>
+        </ul>
+      </section>
+
+      <section id="s6">
+        <h2><span class="n">06</span>제3자 소프트웨어</h2>
+        <ul>
+          <li>이 프로그램은 FFmpeg(LGPL v3)와 IBM Plex Sans KR 폰트(OFL 1.1)를 포함합니다. 자세한 내용은 <a href="notices.html">THIRD-PARTY-NOTICES.txt</a>를 보세요.</li>
+        </ul>
+      </section>
+
+      <section id="s7">
+        <h2><span class="n">07</span>문의</h2>
+        <p><span class="addr"><a href="mailto:lucentdisk@gmail.com">lucentdisk@gmail.com</a></span></p>
+      </section>
+
+      <div class="doc-foot">
+        <a class="ghostlink" href="약관.txt"><span class="mono">TXT</span><span data-i18n="original">원문 텍스트 보기</span></a>
+        <a class="ghostlink" href="index.html"><span data-i18n="back">홈으로 돌아가기</span><span class="mono">→</span></a>
+      </div>
+    </article>
+  </div>
+
+  <div class="wrap">
+    <div class="related">
+      <a href="notices.html">
+        <span class="k" data-i18n="related.next">다음 문서</span>
+        <strong data-i18n="foot.notices">제3자 고지</strong>
+        <span class="d" data-i18n="related.noticesd">FFmpeg(LGPL v3)와 IBM Plex Sans KR 폰트(OFL 1.1)의 출처·라이선스 안내</span>
+      </a>
+      <a href="index.html">
+        <span class="k" data-i18n="related.home">홈</span>
+        <strong>Lucent</strong>
+        <span class="d" data-i18n="related.homed">디스크 용량 분석 · 영상 줄이기 소개와 내려받기</span>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand">
+          <svg viewBox="0 0 108 108" aria-hidden="true">
+            <rect width="108" height="108" rx="24" fill="#15181D"/>
+            <rect x="32" y="24" width="15" height="60" rx="7.5" fill="#4C8DDB"/>
+            <rect x="32" y="69" width="46" height="15" rx="7.5" fill="#E8A33D"/>
+            <path d="M74 26 L76.6 33.4 L84 36 L76.6 38.6 L74 46 L71.4 38.6 L64 36 L71.4 33.4 Z" fill="#F4C46A"/>
+          </svg>
+          Lucent
+          <span class="ver">4.9.27</span>
+        </div>
+        <p class="foot-info" data-i18n="foot.info">Windows용 디스크 용량 분석 · 영상 압축<br><span class="mono">Lucent 4.9.27</span> · 문의 <a href="mailto:lucentdisk@gmail.com">lucentdisk@gmail.com</a></p>
+      </div>
+      <nav class="foot-links" aria-label="문서" data-i18n-aria-label="foot.docs">
+        <a href="terms.html" aria-current="page" data-i18n="foot.terms">사용 약관</a>
+        <a href="notices.html" data-i18n="foot.notices">제3자 고지</a>
+        <a href="mailto:lucentdisk@gmail.com" data-i18n="foot.contact">문의하기</a>
+      </nav>
+    </div>
+    <p class="foot-legal" data-i18n="foot.legal">이 프로그램은 FFmpeg(LGPL v3)와 IBM Plex Sans KR 폰트(OFL 1.1)를 포함합니다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var I18N = {
+    en: {
+      "skip": "Skip to content",
+      "brand.home": "Lucent home",
+      "lang.group": "Language",
+      "crumb.terms": "Terms of use",
+      "back": "Back to home",
+      "toc.label": "Contents",
+      "meta.updated": "Last updated",
+      "meta.contact": "Contact",
+      "terms.eyebrow": "LUCENT · LEGAL",
+      "terms.title": "Lucent Terms of Use",
+      "terms.badge": "Free edition",
+      "banner": "The document body is reproduced word for word from the Korean original shipped with the app. Only the labels and headings around it follow your language; the Korean original is the authoritative text.",
+      "original": "View original text",
+      "related.next": "Next document",
+      "related.home": "Home",
+      "related.noticesd": "Where FFmpeg (LGPL v3) and the IBM Plex Sans KR font (OFL 1.1) come from, and their licences",
+      "related.homed": "Disk space analysis and video shrinking — what it does and where to download it",
+      "foot.info": "Disk space analysis · video compression for Windows<br><span class=\"mono\">Lucent 4.9.27</span> · Contact <a href=\"mailto:lucentdisk@gmail.com\">lucentdisk@gmail.com</a>",
+      "foot.docs": "Documents",
+      "foot.terms": "Terms of use",
+      "foot.notices": "Third-party notices",
+      "foot.contact": "Contact",
+      "foot.legal": "This app includes FFmpeg (LGPL v3) and the IBM Plex Sans KR font (OFL 1.1)."
+    },
+    ja: {
+      "skip": "本文へスキップ",
+      "brand.home": "Lucent ホーム",
+      "lang.group": "言語",
+      "crumb.terms": "利用規約",
+      "back": "ホームに戻る",
+      "toc.label": "目次",
+      "meta.updated": "最終更新",
+      "meta.contact": "お問い合わせ",
+      "terms.eyebrow": "LUCENT · 法的事項",
+      "terms.title": "Lucent（ルセント）利用規約",
+      "terms.badge": "無料版",
+      "banner": "本文は、アプリに同梱されている韓国語の原文をそのまま掲載しています。選択した言語に切り替わるのは周囲の見出しと案内のみで、基準となるのは韓国語の原文です。",
+      "original": "原文テキストを見る",
+      "related.next": "次の文書",
+      "related.home": "ホーム",
+      "related.noticesd": "FFmpeg（LGPL v3）と IBM Plex Sans KR フォント（OFL 1.1）の入手元・ライセンス",
+      "related.homed": "ディスク容量の分析・動画圧縮の紹介とダウンロード",
+      "foot.info": "Windows 向けディスク容量の分析 · 動画圧縮<br><span class=\"mono\">Lucent 4.9.27</span> · お問い合わせ <a href=\"mailto:lucentdisk@gmail.com\">lucentdisk@gmail.com</a>",
+      "foot.docs": "ドキュメント",
+      "foot.terms": "利用規約",
+      "foot.notices": "第三者ライセンス",
+      "foot.contact": "お問い合わせ",
+      "foot.legal": "このアプリは FFmpeg（LGPL v3）と IBM Plex Sans KR フォント（OFL 1.1）を含みます。"
+    }
+  };
+
+  var META = {
+    en: {
+      title: "Terms of use — Lucent",
+      desc: "Terms for the free edition of Lucent: what you may use it for, what the free edition covers, file handling, warranty limits and third-party software."
+    },
+    ja: {
+      title: "利用規約 — Lucent",
+      desc: "Lucent 無料版の利用条件。使用の許諾、無料版の範囲、ファイル処理の責任、保証の限界、第三者ソフトウェアについて。"
+    }
+  };
+
+  var LANGS = ["ko", "en", "ja"];
+  var STORE = "lucent-lang";
+  var lang = "ko";
+  var metaDesc = document.querySelector('meta[name="description"]');
+  var ogTitle = document.querySelector('meta[property="og:title"]');
+  var koMeta = {
+    title: document.title,
+    desc: metaDesc ? metaDesc.getAttribute("content") : "",
+    ogTitle: ogTitle ? ogTitle.getAttribute("content") : ""
+  };
+  var i18nText = [];
+  var i18nAttr = [];
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function(el){
+    i18nText.push({ el: el, key: el.getAttribute("data-i18n"), ko: el.innerHTML });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria-label]"), function(el){
+    i18nAttr.push({ el: el, key: el.getAttribute("data-i18n-aria-label"), ko: el.getAttribute("aria-label") || "" });
+  });
+
+  function t(key){
+    if (lang === "ko" || !key) return null;
+    var d = I18N[lang];
+    return d && Object.prototype.hasOwnProperty.call(d, key) ? d[key] : null;
+  }
+
+  function setMeta(){
+    var m = lang === "ko" ? koMeta : (META[lang] || koMeta);
+    document.title = m.title;
+    if (metaDesc) metaDesc.setAttribute("content", m.desc);
+    if (ogTitle) ogTitle.setAttribute("content", m.title);
+  }
+
+  function rememberUrl(code){
+    try {
+      var u = new URL(window.location.href);
+      if (code === "ko") u.searchParams.delete("lang");
+      else u.searchParams.set("lang", code);
+      window.history.replaceState(null, "", u.toString());
+    } catch(e){}
+  }
+
+  /* links that lead back into the site keep the chosen language */
+  function carryLang(){
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function(a){
+      var href = a.getAttribute("href");
+      if (!href || href.charAt(0) === "#" || /^(mailto:|https?:)/i.test(href)) return;
+      try {
+        var u = new URL(href, window.location.href);
+        if (u.origin !== window.location.origin) return;
+        if (lang === "ko") u.searchParams.delete("lang");
+        else u.searchParams.set("lang", lang);
+        a.setAttribute("href", u.pathname.split("/").pop() + (u.search || "") + (u.hash || ""));
+      } catch(e){}
+    });
+  }
+
+  function applyLang(next, remember){
+    lang = LANGS.indexOf(next) >= 0 ? next : "ko";
+    document.documentElement.setAttribute("lang", lang);
+    i18nText.forEach(function(n){
+      var v = t(n.key);
+      n.el.innerHTML = (v == null ? n.ko : v);
+    });
+    i18nAttr.forEach(function(n){
+      var v = t(n.key);
+      n.el.setAttribute("aria-label", (v == null ? n.ko : v));
+    });
+    setMeta();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lang-btn]"), function(b){
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang-btn") === lang));
+    });
+    carryLang();
+    if (remember){
+      try { window.localStorage.setItem(STORE, lang); } catch(e){}
+      rememberUrl(lang);
+    }
+  }
+
+  function pickLang(){
+    var q = "";
+    try { q = (new URLSearchParams(window.location.search)).get("lang") || ""; } catch(e){}
+    q = q.toLowerCase().slice(0, 2);
+    if (q === "jp") q = "ja";
+    if (q === "kr") q = "ko";
+    if (LANGS.indexOf(q) >= 0) return q;
+    try {
+      var saved = window.localStorage.getItem(STORE);
+      if (saved && LANGS.indexOf(saved) >= 0) return saved;
+    } catch(e){}
+    var nav = (navigator.language || "").toLowerCase();
+    if (nav.indexOf("ja") === 0) return "ja";
+    if (nav.indexOf("ko") === 0) return "ko";
+    return "en";
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lang-btn]"), function(btn){
+    btn.addEventListener("click", function(){ applyLang(btn.getAttribute("data-lang-btn"), true); });
+  });
+
+  /* table of contents follows the reading position */
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  var sections = tocLinks.map(function(a){
+    return document.getElementById(a.getAttribute("href").slice(1));
+  });
+  function setActive(id){
+    tocLinks.forEach(function(a){
+      a.classList.toggle("is-active", a.getAttribute("href") === "#" + id);
+    });
+  }
+  if ("IntersectionObserver" in window && sections.length && sections.every(Boolean)){
+    var visible = {};
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ visible[e.target.id] = e.isIntersecting; });
+      for (var i = 0; i < sections.length; i++){
+        if (visible[sections[i].id]){ setActive(sections[i].id); return; }
+      }
+    }, { rootMargin: "-88px 0px -62% 0px", threshold: 0 });
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  applyLang(pickLang(), false);
+})();
+</script>
+</body>
+</html>
