@@ -38,19 +38,28 @@ jobs:
         run: |
           set -e
           cd out
-          zip -q -9 -r ../Lucent_v4.9.29_free.zip Lucent_Free
+          zip -q -9 -r ../Lucent_v4.9.30_free.zip Lucent_Free
           cd ..
-          ls -l Lucent_v4.9.29_free.zip
-          sha256sum Lucent_v4.9.29_free.zip
-          python3 -c "import zipfile; z=zipfile.ZipFile('Lucent_v4.9.29_free.zip'); print(len(z.namelist())); assert not z.testzip()"
+          ls -l Lucent_v4.9.30_free.zip
+          sha256sum Lucent_v4.9.30_free.zip
+          python3 -c "import zipfile; z=zipfile.ZipFile('Lucent_v4.9.30_free.zip'); print(len(z.namelist())); assert not z.testzip()"
+
+      - name: Send the zip to VirusTotal (needs the VT_API_KEY secret; skipped without it)
+        env:
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
+        run: |
+          if [ -z "$VT_API_KEY" ]; then echo "VT_API_KEY not set - skipping"; exit 0; fi
+          URL=$(curl -fsS -H "x-apikey: $VT_API_KEY" https://www.virustotal.com/api/v3/files/upload_url | python3 -c "import sys,json; print(json.load(sys.stdin)['data'])")
+          curl -fsS -H "x-apikey: $VT_API_KEY" -F "file=@Lucent_v4.9.30_free.zip" "$URL" > /dev/null
+          echo "sent: https://www.virustotal.com/gui/file/$(sha256sum Lucent_v4.9.30_free.zip | cut -d' ' -f1)"
 
       - name: Publish release asset
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v4.9.29
-          name: Lucent 4.9.29
+          tag_name: v4.9.30
+          name: Lucent 4.9.30
           body: |
-            Lucent 4.9.29
+            Lucent 4.9.30
 
             See what is filling your drive at a glance, and shrink videos and photos while keeping the quality. Runs on Windows with no installation.
 
@@ -58,6 +67,7 @@ jobs:
             - Windows 10 / 11 (64-bit)
             - Interface in English by default; switch to Korean or Japanese with the KR / EN / JP buttons in the top bar (no restart)
             - Tools and settings are under the gear button in the top bar
+            - Fast mode: [Reopen as administrator] next to the switch, or turn on [Always start as administrator] in the gear menu
             - Every button on the top bar shares one height
             - Free edition: up to 5 videos/photos at a time
 
@@ -65,6 +75,6 @@ jobs:
 
             Website: https://lucentdisk.github.io/Lucent/
             Contact: lucentdisk@gmail.com
-          files: Lucent_v4.9.29_free.zip
+          files: Lucent_v4.9.30_free.zip
           draft: false
           prerelease: false
