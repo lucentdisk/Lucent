@@ -275,6 +275,7 @@
   .spec-line dd{margin:0;font-family:var(--mono);font-size:12.5px;color:var(--text);text-align:right;letter-spacing:0}
   .spec-card .btn{width:100%;margin-top:16px}
   .spec-card .tiny{margin:10px 0 0;font-family:var(--mono);font-size:11px;color:var(--dim);text-align:center;letter-spacing:0}
+  .spec-card .tiny .vtmin{color:var(--mint);font-weight:600}
   .ffmpeg{margin:26px 0 0;font-size:13.5px;line-height:1.7;color:var(--dim);max-width:62ch}
   .ffmpeg code{font-family:var(--mono);font-size:12.5px;color:var(--muted);background:var(--s2);padding:1px 5px;border-radius:3px}
 
@@ -348,6 +349,8 @@
   .verify button{font:inherit;font-size:11.5px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
   .verify button:hover,.verify button:focus-visible{color:var(--text);border-color:var(--muted)}
   .verify a{color:var(--blue)}
+  .verify .vt0{display:flex;align-items:flex-start;gap:7px;margin:0 0 9px;padding:4px 9px;border:1px solid rgba(78,191,142,.34);border-radius:8px;background:rgba(78,191,142,.09);font-size:11.5px;font-weight:600;line-height:1.55;color:var(--text);letter-spacing:0}
+  .verify .vt0 .ck{width:13px;height:13px;flex:none;margin-top:2px;color:var(--mint)}
 
   /* changelog */
   .log{display:grid;gap:14px}
@@ -974,8 +977,9 @@
             <div class="spec-line"><dt data-i18n="dl.r.price">가격</dt><dd data-i18n="dl.r.pricev">무료</dd></div>
           </dl>
           <a class="btn" href="https://github.com/lucentdisk/Lucent/releases/download/v4.9.30/Lucent_v4.9.30_free.zip"><span data-i18n="cta.download">무료 내려받기</span> <span class="ver">v4.9.30</span></a>
-          <p class="tiny" data-i18n="dl.tiny">zip 파일로 내려받습니다 · 설치 없음</p>
+          <p class="tiny"><span data-i18n="dl.tiny">zip 파일로 내려받습니다 · 설치 없음</span><span class="vtmin" data-i18n="dl.vtzero"> · VirusTotal 악성 0건</span></p>
           <div class="verify" id="verify">
+            <p class="vt0"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6.5 9.6 17 4.4 11.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="vf.zero">VirusTotal 검사 · 악성 탐지 0건 (65개 엔진 기준, 2026-12-07)</span></p>
             <span class="lbl" data-i18n="vf.h">받은 파일 확인 (SHA-256)</span>
             <code class="hash" id="shaVal">…</code>
             <div class="row">
@@ -1113,6 +1117,7 @@
       "vf.copy": "Copy",
       "vf.vt": "See the VirusTotal scan",
       "vf.how": "If your zip shows the same value, it is the original, unchanged on the way. To check: <code>Get-FileHash yourfile.zip</code> in PowerShell.",
+      "vf.zero": "VirusTotal scan · 0 detections (65 engines, 2026-12-07)",
       "cl.h2": "What's new",
       "cl.lead": "What changed in each version.",
       "cl.v4929": "<li>Fixed a crash when expanding the folder tree at certain temp folders.</li><li>Lined up the language (KR · EN · JP) and ⚙ buttons in the top bar, and made the ⚙ button bigger.</li><li>Corrected the AV1 quality setting for AMD graphics cards.</li><li>The free-edition banner no longer covers the top of a tab.</li>",
@@ -1299,6 +1304,7 @@
       "dl.r.price": "Price",
       "dl.r.pricev": "Free",
       "dl.tiny": "Downloads as a zip · no install",
+      "dl.vtzero": " · VirusTotal 0 detections",
       "td.h": "Before you download",
       "td.tag": "Plain facts",
       "td.lead": "What it asks on first run, and what it never does.",
@@ -1337,6 +1343,7 @@
       "vf.copy": "コピー",
       "vf.vt": "VirusTotal の検査結果を見る",
       "vf.how": "zip の値が上と同じなら、途中で変わっていない元のファイルです。確認方法: PowerShell で <code>Get-FileHash ファイル名.zip</code>",
+      "vf.zero": "VirusTotal 検査 · 悪性検出 0件 (65エンジン, 2026-12-07)",
       "cl.h2": "更新履歴",
       "cl.lead": "バージョンごとに変わった点をまとめています。",
       "cl.v4929": "<li>特定の一時フォルダーでフォルダーツリーを開くとアプリが終了する不具合を修正しました。</li><li>上部バーの言語 (KR · EN · JP) ボタンと ⚙ ボタンの大きさと位置をそろえ、⚙ ボタンを大きくしました。</li><li>AMD グラフィックスの AV1 画質設定を修正しました。</li><li>無料版の案内帯がタブの内容を隠さないようにしました。</li>",
@@ -1523,6 +1530,7 @@
       "dl.r.price": "価格",
       "dl.r.pricev": "無料",
       "dl.tiny": "zip でダウンロード · インストール不要",
+      "dl.vtzero": " · VirusTotal 悪性 0件",
       "td.h": "ダウンロードの前に",
       "td.tag": "正直な案内",
       "td.lead": "初回起動で何を尋ね、何をしないのかを先に書いておきます。",
