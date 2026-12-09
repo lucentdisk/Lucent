@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -508,6 +508,62 @@
   "downloadUrl": "https://github.com/lucentdisk/Lucent/releases/latest",
   "featureList": "용량 지도, 큰 파일, 종류별, 정리 추천, 중복 파일, 오래 안 쓴 것, 영상·사진 줄이기",
   "author": { "@type": "Organization", "name": "Lucent", "email": "lucentdisk@gmail.com" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Lucent는 정말 무료인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 무료판은 계정도, 광고도, 사용 기간 제한도 없습니다. 영상·사진 줄이기만 한 번에 5개까지입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "파일을 잘못 지우면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지운 파일은 휴지통으로 갑니다. 프로그램 안의 [정리 되돌리기]로 되살릴 수도 있습니다. 중요한 폴더는 [보관 폴더]로 지정하면 어떤 정리에서도 빠집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "영상 용량을 줄이면 화질이 나빠지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "단계를 고를 수 있습니다. [화질 유지]는 눈에 띄는 차이가 거의 없고, [최대 절약]은 용량을 가장 많이 줄입니다. 줄인 뒤 VMAF 점수로 원본과 비교해 보여 주니 직접 판단하실 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "윈도우가 바이러스라고 경고하는데 안전한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "서명하지 않은 프로그램이라 나오는 경고입니다. [추가 정보]를 누르고 [실행]을 고르면 됩니다. 그래도 불안하시면 VirusTotal에서 검사해 보세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "맥이나 리눅스에서도 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지금은 윈도우만 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "C드라이브 용량 정리는 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "드라이브를 고르고 [스캔]하면 용량 지도가 나옵니다. 큰 칸이 큰 폴더이니 그 칸부터 열어 보고, [정리 추천]에서 임시 파일·캐시처럼 지워도 되는 것을 골라 비우면 됩니다. 지운 파일은 휴지통으로 갑니다. 영상·사진이 많다면 [영상·사진 줄이기]로 용량만 줄이는 편이 빠릅니다."
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -1732,8 +1788,7 @@
     } catch(e){}
     var nav = (navigator.language || "").toLowerCase();
     if (nav.indexOf("ja") === 0) return "ja";
-    if (nav.indexOf("ko") === 0) return "ko";
-    return "en";
+    return "ko";
   }
 
   /* mobile nav */
