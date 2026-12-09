@@ -332,14 +332,15 @@
 
   /* measured evidence strip */
   .evidence{margin-top:clamp(28px,3.6vw,44px);background:#0D121B;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .evidence-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:18px 0 0}
-  .ev{padding:0 26px 15px 0}
-  .ev + .ev{border-left:1px solid var(--line);padding-left:26px}
-  .ev .k{font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.02em}
-  .ev .v{margin:6px 0 3px;font-family:var(--mono);font-size:clamp(17px,1.9vw,20px);font-weight:500;color:var(--text);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .ev .v .ar{color:var(--mint);padding:0 3px}
-  .ev .v .u{font-family:var(--sans);font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:4px}
-  .ev .n{font-size:13px;line-height:1.55;color:var(--muted)}
+  .evidence-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:24px 0 0}
+  .ev{padding:0 28px 19px 0}
+  .ev + .ev{border-left:1px solid var(--line);padding-left:28px}
+  .ev .k{display:flex;align-items:center;gap:9px;margin:0 0 10px;font-family:var(--sans);font-size:16px;font-weight:700;line-height:1.32;color:var(--text);letter-spacing:-.025em}
+  .ev .k::before{content:"";flex:0 0 6px;width:6px;height:6px;border-radius:2px;background:var(--mint)}
+  .ev .v{margin:0 0 6px;font-family:var(--mono);font-size:clamp(19px,2.1vw,22px);font-weight:500;color:var(--text);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ev .v .ar{color:var(--mint);padding:0 4px}
+  .ev .v .u{font-family:var(--sans);font-size:13.5px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:5px}
+  .ev .n{font-size:13.5px;line-height:1.6;color:var(--muted)}
   .ev-note{margin:0;padding:0 0 14px;font-size:12.5px;line-height:1.65;color:var(--dim)}
 
 
@@ -459,15 +460,17 @@
     .promise{grid-template-columns:1fr}
     .promise-item{padding:20px 22px}
     .promise-item + .promise-item{border-left:0;border-top:1px solid var(--line)}
-    .evidence-inner{grid-template-columns:1fr;padding-top:0}
-    .ev{padding:14px 0 13px}
+    .evidence-inner{grid-template-columns:1fr;padding-top:8px}
+    .ev{padding:18px 0 17px}
     .ev + .ev{border-left:0;border-top:1px solid var(--line);padding-left:0}
+    .ev .k{margin-bottom:9px}
     .trust-grid{grid-template-columns:1fr}
     .trust-cell{padding:18px 22px 20px}
     .trust-cell + .trust-cell{border-left:0;border-top:1px solid var(--line)}
   }
   @media (max-width:560px){
-    .ev .v{font-size:16.5px}
+    .ev .k{font-size:15.5px}
+    .ev .v{font-size:19px}
     .trust-panel-head{padding:16px 18px}
     .trust-cell{padding:16px 18px 18px}
     .trust-cell .key{flex-wrap:wrap;gap:6px}
@@ -664,17 +667,17 @@
       <div class="wrap">
         <div class="evidence-inner">
           <div class="ev">
-            <div class="k" data-i18n="ev.k1">드라이브 스캔</div>
+            <div class="k" data-i18n="ev.k1">초고속 스캔</div>
             <div class="v">2,103,836<span class="u" data-i18n="ev.u1">개 파일</span></div>
             <div class="n" data-i18n="ev.n1">4.2초에 전체 드라이브 분석</div>
           </div>
           <div class="ev">
-            <div class="k" data-i18n="ev.k2">영상 줄이기</div>
+            <div class="k" data-i18n="ev.k2">영상 용량 압축</div>
             <div class="v">189 GB<span class="ar">→</span>49 GB</div>
             <div class="n" data-i18n="ev.n2">영상 463개 · 1단계(화질 유지)</div>
           </div>
           <div class="ev">
-            <div class="k" data-i18n="ev.k3">확보한 공간</div>
+            <div class="k" data-i18n="ev.k3">공간 확보</div>
             <div class="v">140 GB</div>
             <div class="n" data-i18n="ev.n3">확보 · 원본의 74% 감소</div>
           </div>
