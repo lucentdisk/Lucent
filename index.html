@@ -259,6 +259,13 @@
   .pro{color:var(--gold)}
   .note{margin:24px 0 0;padding:16px 20px;border:1px solid var(--line);border-left:2px solid var(--amber);border-radius:0 8px 8px 0;background:var(--s1);font-size:14px;line-height:1.75;color:var(--muted)}
   .note b{color:var(--text);font-weight:600}
+  .buy{margin:28px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:var(--s1)}
+  .buy-price{display:flex;flex-direction:column;gap:3px}
+  .buy-price .amt{font-size:27px;font-weight:700;letter-spacing:-.02em;color:var(--text)}
+  .buy-price .vat{font-size:12.5px;color:var(--muted)}
+  .buy-copy{flex:1;min-width:210px;margin:0;font-size:13.5px;line-height:1.7;color:var(--muted)}
+  .buy-copy b{color:var(--text);font-weight:600}
+  .buy .btn{white-space:nowrap}
 
   /* download */
   .dl-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(30px,5vw,64px);align-items:start}
@@ -598,7 +605,7 @@
       <a href="#screens" data-i18n="nav.screens">화면</a>
       <a href="#features" data-i18n="nav.features">기능</a>
       <a href="#optimize" data-i18n="nav.optimize">영상 줄이기</a>
-      <a href="#pricing" data-i18n="nav.pricing">무료·Pro</a>
+      <a href="#pricing" data-i18n="nav.pricing">무료·프리미엄</a>
       <a href="#faq" data-i18n="nav.faq">FAQ</a>
       <div class="lang" role="group" aria-label="언어" data-i18n-aria-label="lang.group">
         <button type="button" data-lang-btn="ko" aria-pressed="false" lang="ko">KO</button>
@@ -972,14 +979,14 @@
   <section class="sec" id="pricing">
     <div class="wrap">
       <div class="sec-head">
-        <h2 data-i18n="pr.title">무료판과 Pro 판</h2>
-        <p class="lead" data-i18n="pr.lead">무료판만으로도 디스크 정리는 충분히 됩니다. Pro 판은 아직 준비 중입니다.</p>
+        <h2 data-i18n="pr.title">무료로 쓰고, 프리미엄은 원할 때</h2>
+        <p class="lead" data-i18n="pr.lead">하나로 받아 바로 무료로 쓰세요. 더 필요하면 라이선스 키로 프리미엄 기능을 켤 수 있습니다.</p>
       </div>
 
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th scope="col" data-i18n="pr.th.f">기능</th><th scope="col" data-i18n="pr.th.free">무료</th><th scope="col"><span data-i18n="pr.th.pro">Pro</span> <span class="tag" data-i18n="pr.tag">준비 중</span></th></tr>
+            <tr><th scope="col" data-i18n="pr.th.f">기능</th><th scope="col" data-i18n="pr.th.free">무료</th><th scope="col" data-i18n="pr.th.pro">프리미엄</th></tr>
           </thead>
           <tbody>
             <tr><td data-i18n="pr.r1">용량 지도 · 큰 파일 · 검색 · 종류별</td><td class="yes" data-i18n="pr.unlimited">무제한</td><td class="yes" data-i18n="pr.unlimited">무제한</td></tr>
@@ -993,8 +1000,14 @@
         </table>
       </div>
 
+      <div class="buy">
+        <div class="buy-price"><span class="amt" data-i18n="pr.price">20,000원</span><span class="vat" data-i18n="pr.vat">부가세 포함 약 22,000원</span></div>
+        <p class="buy-copy" data-i18n="pr.buycopy"><b>평생 라이선스.</b> 한 번 구매하면 계속 쓰고, PC 최대 10대까지 인증됩니다. 앱의 [프리미엄 구매]에서 받은 키를 넣으면 바로 열려요.</p>
+        <a class="btn" href="https://lucentdisk.gumroad.com/l/loimh" data-i18n="pr.buybtn">프리미엄 구매</a>
+      </div>
+
       <p class="note" data-i18n="pr.note">
-        <b>Pro 판은 아직 준비 중입니다.</b> 무료판에서도 투명 압축·드라이브 이사·프로젝트·게임 탭은 <b>열어서 둘러볼 수 있습니다.</b> 실행 버튼만 Pro 판에서 동작해요.<br>
+        <b>다운로드는 하나입니다.</b> 받아서 바로 무료로 쓰고, 프리미엄 기능도 열어서 둘러볼 수 있습니다. 실행만 라이선스 키로 켜집니다.<br>
         영상·사진 줄이기는 5개씩 나눠 하시면 무료로 얼마든지 쓸 수 있습니다.
       </p>
     </div>
@@ -1102,7 +1115,7 @@
             <li>무료판 안내 띠가 탭 내용을 가리지 않게 고쳤습니다.</li>
           </ul>
         </article>
-        <p class="log-next" data-i18n="cl.next">다음 버전 예정: Lucent Pro 판매 시작.</p>
+        <p class="log-next" data-i18n="cl.next">다음 버전 예정: 영상·사진을 폴더별·날짜별로 보기.</p>
       </div>
     </div>
   </section>
@@ -1184,7 +1197,7 @@
       "cl.h2": "What's new",
       "cl.lead": "What changed in each version.",
       "cl.v4929": "<li>Fixed a crash when expanding the folder tree at certain temp folders.</li><li>Lined up the language (KR · EN · JP) and ⚙ buttons in the top bar, and made the ⚙ button bigger.</li><li>Corrected the AV1 quality setting for AMD graphics cards.</li><li>The free-edition banner no longer covers the top of a tab.</li>",
-      "cl.next": "Coming next: Lucent Pro goes on sale.",
+      "cl.next": "Coming next: browse videos & photos by folder and by date.",
       "cl.v4930": "<li>When Lucent starts without administrator rights, a [Reopen as administrator] button now sits next to Fast mode.</li><li>Added [Always start as administrator] to the ⚙ menu. With it on, Lucent opens in fast mode every time.</li><li>On first run, Lucent asks once whether you want fast mode.</li><li>Right-click and ⚙ menus now match the dark window design.</li>",
       "skip": "Skip to content",
       "brand.home": "Lucent home",
@@ -1195,7 +1208,7 @@
       "nav.screens": "Screens",
       "nav.features": "Features",
       "nav.optimize": "Shrink video",
-      "nav.pricing": "Free vs Pro",
+      "nav.pricing": "Free & Premium",
       "nav.faq": "FAQ",
       "nav.download": "Download",
       "hero.title": "See exactly what's filling your drive —<br>as a map",
@@ -1330,12 +1343,16 @@
       "sp4.k": "Project protection",
       "sp4.h": "Work folders skipped",
       "sp4.p": "Folders used by Premiere, After Effects, DaVinci, Blender, Unreal and Unity are left out of the list.",
-      "pr.title": "Free and Pro",
-      "pr.lead": "The free version is plenty for keeping a disk tidy. Pro is still being prepared.",
+      "pr.title": "Free to use, Premium when you want it",
+      "pr.lead": "Get the one download and use it free right away. When you need more, a license key unlocks the Premium features.",
       "pr.th.f": "Feature",
       "pr.th.free": "Free",
-      "pr.th.pro": "Pro",
+      "pr.th.pro": "Premium",
       "pr.tag": "coming soon",
+      "pr.price": "20,000 KRW",
+      "pr.vat": "about 22,000 KRW incl. VAT",
+      "pr.buycopy": "<b>Lifetime license.</b> Buy once, keep using it, activate on up to 10 PCs. Enter the key under [Buy Premium] in the app and it unlocks instantly.",
+      "pr.buybtn": "Buy Premium",
       "pr.r1": "Space map · large files · search · by type",
       "pr.unlimited": "Unlimited",
       "pr.r2": "Cleanup · duplicates · long unused",
@@ -1347,7 +1364,7 @@
       "pr.r5": "Transparent compression (NTFS)",
       "pr.r6": "Drive migration",
       "pr.r7": "Projects · games tabs",
-      "pr.note": "<b>Pro is still being prepared.</b> Even on the free version you can <b>open and browse</b> transparent compression, drive migration and the project and game tabs — only the run button needs Pro.<br>Video and photo shrinking is free without limit if you do it 5 files at a time.",
+      "pr.note": "<b>There's just one download.</b> Use it free right away, and you can <b>open and browse</b> the Premium features too — only running them needs a license key.<br>Video and photo shrinking is free without limit if you do it 5 files at a time.",
       "dl.h2": "Download",
       "dl.lead": "Unzip it and double-click Lucent.exe. That's it — nothing gets installed.",
       "dl.s1b": "Download the zip and unzip it",
@@ -1411,7 +1428,7 @@
       "cl.h2": "更新履歴",
       "cl.lead": "バージョンごとに変わった点をまとめています。",
       "cl.v4929": "<li>特定の一時フォルダーでフォルダーツリーを開くとアプリが終了する不具合を修正しました。</li><li>上部バーの言語 (KR · EN · JP) ボタンと ⚙ ボタンの大きさと位置をそろえ、⚙ ボタンを大きくしました。</li><li>AMD グラフィックスの AV1 画質設定を修正しました。</li><li>無料版の案内帯がタブの内容を隠さないようにしました。</li>",
-      "cl.next": "次の予定: Lucent Pro の販売開始。",
+      "cl.next": "次の予定: 動画・写真をフォルダー別・日付別に表示。",
       "cl.v4930": "<li>管理者権限なしで起動したとき、高速モードの横に [管理者として開き直す] ボタンが出るようになりました。</li><li>⚙ メニューに [常に管理者として起動] を追加しました。オンにすると毎回高速モードで開きます。</li><li>初回起動時に一度だけ、高速モードを使うか確認します。</li><li>右クリックメニューと ⚙ メニューをウィンドウと同じダークなデザインにしました。</li>",
       "skip": "本文へスキップ",
       "brand.home": "Lucent ホーム",
@@ -1422,7 +1439,7 @@
       "nav.screens": "画面",
       "nav.features": "機能",
       "nav.optimize": "動画を小さく",
-      "nav.pricing": "無料・Pro",
+      "nav.pricing": "無料・プレミアム",
       "nav.faq": "FAQ",
       "nav.download": "ダウンロード",
       "hero.title": "ドライブの無駄を、<br>地図で見つける",
@@ -1557,12 +1574,16 @@
       "sp4.k": "プロジェクト保護",
       "sp4.h": "作業フォルダーは除外",
       "sp4.p": "Premiere・After Effects・DaVinci・Blender・Unreal・Unity が使うフォルダーは一覧から外します。",
-      "pr.title": "無料版と Pro 版",
-      "pr.lead": "無料版だけでもディスクの整理には十分です。Pro 版はまだ準備中です。",
+      "pr.title": "無料で使えて、プレミアムは必要なときに",
+      "pr.lead": "ひとつダウンロードすれば、すぐ無料で使えます。もっと必要なら、ライセンスキーでプレミアム機能を解放できます。",
       "pr.th.f": "機能",
       "pr.th.free": "無料",
-      "pr.th.pro": "Pro",
+      "pr.th.pro": "プレミアム",
       "pr.tag": "準備中",
+      "pr.price": "20,000ウォン",
+      "pr.vat": "付加税込み 約22,000ウォン",
+      "pr.buycopy": "<b>買い切りライセンス。</b>一度購入すればずっと使え、最大10台のPCで認証できます。アプリの[プレミアム購入]で受け取ったキーを入力すると、すぐに解放されます。",
+      "pr.buybtn": "プレミアム購入",
       "pr.r1": "容量マップ · 大きいファイル · 検索 · 種類別",
       "pr.unlimited": "無制限",
       "pr.r2": "クリーンアップ提案 · 重複 · 長く使っていないもの",
@@ -1574,7 +1595,7 @@
       "pr.r5": "透過圧縮（NTFS）",
       "pr.r6": "ドライブ移行",
       "pr.r7": "プロジェクト・ゲームタブ",
-      "pr.note": "<b>Pro 版はまだ準備中です。</b>無料版でも透過圧縮・ドライブ移行・プロジェクト・ゲームタブは<b>開いて中を見られます。</b>実行ボタンだけが Pro 版で動きます。<br>動画・写真の圧縮は5本ずつに分ければ、無料でいくらでも使えます。",
+      "pr.note": "<b>ダウンロードはひとつです。</b>受け取ってすぐ無料で使え、プレミアム機能も<b>開いて中を見られます。</b>実行だけがライセンスキーで有効になります。<br>動画・写真の圧縮は5本ずつに分ければ、無料でいくらでも使えます。",
       "dl.h2": "ダウンロード",
       "dl.lead": "zip を展開して Lucent.exe をダブルクリックすれば終わりです。インストールはしません。",
       "dl.s1b": "zip をダウンロードして展開します",
